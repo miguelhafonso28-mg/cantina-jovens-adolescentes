@@ -10,6 +10,8 @@
 
 const CHAVES = {
   semeado: 'cantina2.semeado',
+  backupFeito: 'cantina2.backupFeito',
+  contasAntigas: 'cantina2.contas.antigas',
   cardapio: 'cantina2.cardapio',
   cardapioCustom: 'cantina2.cardapio.custom',
   cardapioEditados: 'cantina2.cardapio.editados',
@@ -213,6 +215,14 @@ if (!Array.isArray(contas)) {
   salvar(CHAVES.semeado, true);
 } else {
   contas = contas.map((conta) => normalizarConta(conta, conta.id || idConta(conta.nome)));
+}
+
+// Antes de a nuvem sobrescrever o localStorage, guarda uma cópia das contas
+// que já existiam neste navegador (com os pagamentos antigos). O botão
+// "Importar contas antigas deste navegador" usa essa cópia.
+if (Array.isArray(contas) && contas.length && !ler(CHAVES.backupFeito, false)) {
+  salvar(CHAVES.contasAntigas, contas);
+  salvar(CHAVES.backupFeito, true);
 }
 
 if (!carrinho || typeof carrinho !== 'object' || Array.isArray(carrinho)) carrinho = {};
@@ -1770,7 +1780,7 @@ async function importarContasDoNavegador() {
     return;
   }
 
-  const locais = ler(CHAVES.contas, null);
+  const locais = ler(CHAVES.contasAntigas, null) || ler(CHAVES.contas, null);
   if (!Array.isArray(locais) || !locais.length) {
     mostrarMensagem('Nenhuma conta antiga encontrada neste navegador.');
     return;
@@ -1785,25 +1795,27 @@ async function importarContasDoNavegador() {
     return `• ${conta.nome} — ${dinheiro(totalConta(conta))} (${rotulo})`;
   }).join('\n');
 
+  const snapContas = await db.collection('contas').get();
+  const contasSoNoBanco = snapContas.docs
+    .map((doc) => String(doc.data().nome || ''))
+    .filter((nome) => nome && !contasLocais.some((conta) => conta.id === idConta(nome)));
+
+  const avisoExtras = contasSoNoBanco.length
+    ? `\n\nO banco tem ${contasSoNoBanco.length} conta(s) que não estão neste navegador e vão ser mantidas: `
+      + `${contasSoNoBanco.join(', ')}.`
+    : '';
+
   const confirmar = confirm(
     `Este navegador tem ${contasLocais.length} conta(s), total ${dinheiro(totalLocal)}:\n\n`
-    + `${resumo}\n\n`
-    + 'Importar estas contas para o banco? Isso substitui as contas e os itens que estão lá '
-    + 'pelos dados salvos aqui, incluindo os produtos e os pagamentos antigos. '
-    + 'Pedidos feitos depois da migração podem ser perdidos.'
+    + `${resumo}${avisoExtras}\n\n`
+    + 'As contas encontradas aqui serão substituídas pelos produtos e pagamentos salvos neste navegador. '
+    + 'Pedidos feitos depois no painel podem ser perdidos nessas contas.'
   );
   if (!confirmar) return;
 
-  const [snapContas, snapLancamentos] = await Promise.all([
-    db.collection('contas').get(),
-    db.collection('lancamentos').get()
-  ]);
-
   const operacoes = [];
-  snapContas.docs.forEach((doc) => operacoes.push({ tipo: 'delete', ref: doc.ref }));
-  snapLancamentos.docs.forEach((doc) => operacoes.push({ tipo: 'delete', ref: doc.ref }));
 
-  contasLocais.forEach((conta) => {
+  for (const conta of contasLocais) {
     operacoes.push({
       tipo: 'set',
       ref: db.collection('contas').doc(conta.id),
@@ -1815,6 +1827,9 @@ async function importarContasDoNavegador() {
         atualizadoEm: carimboServidor()
       }
     });
+
+    const existentes = await db.collection('lancamentos').where('contaId', '==', conta.id).get();
+    existentes.docs.forEach((doc) => operacoes.push({ tipo: 'delete', ref: doc.ref }));
 
     conta.itens.forEach((item, indice) => {
       operacoes.push({
@@ -1832,7 +1847,7 @@ async function importarContasDoNavegador() {
         }
       });
     });
-  });
+  }
 
   for (let inicio = 0; inicio < operacoes.length; inicio += 450) {
     const lote = db.batch();
@@ -1850,10 +1865,9 @@ async function importarContasDoNavegador() {
     criadoEm: carimboServidor()
   });
 
-  contas = contasLocais;
-  salvarContas();
-  renderizarTudo();
-  mostrarMensagem(`${contasLocais.length} contas importadas com os produtos e pagamentos antigos.`);
+  salvar(CHAVES.semeado, false);
+  try { localStorage.removeItem(CHAVES.contasAntigas); } catch (erro) { /* ignora */ }
+  mostrarMensagem(`${contasLocais.length} conta(s) atualizadas com os produtos e pagamentos deste navegador.`);
 }
 
 // ---------- Renderização geral ----------
