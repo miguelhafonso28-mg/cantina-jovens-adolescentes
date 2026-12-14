@@ -1,12 +1,16 @@
 'use strict';
 
 /*
-  Cantina Jovens e Adolescentes — painel do administrador, sem login.
-  HTML, CSS e JavaScript puros. Os dados ficam no navegador (localStorage).
+  Cantina Jovens e Adolescentes — painel sem login.
+
+  Com o Firebase configurado, contas, lançamentos e cardápio são sincronizados
+  em tempo real entre todos os dispositivos. Sem configuração, o site continua
+  funcionando com localStorage neste navegador.
 */
 
-// Chaves usadas para guardar os dados no navegador
 const CHAVES = {
+  semeado: 'cantina2.semeado',
+  cardapio: 'cantina2.cardapio',
   cardapioCustom: 'cantina2.cardapio.custom',
   cardapioEditados: 'cantina2.cardapio.editados',
   cardapioExcluidos: 'cantina2.cardapio.excluidos',
@@ -16,7 +20,7 @@ const CHAVES = {
   tema: 'cantina2.tema'
 };
 
-// Cardápio inicial. Os itens extras aparecem porque foram citados nas contas já cadastradas.
+// Cardápio inicial. Os itens extras dão suporte às contas antigas.
 const CARDAPIO_PADRAO = [
   { id: 'prod-1', nome: 'Amendoim', descricao: 'Pacotinho de amendoim — R$ 2,50', preco: 2.5, categoria: 'Salgados', emoji: '🥜', estoque: 50 },
   { id: 'prod-2', nome: 'Paçoquinha com chocolate', descricao: 'R$ 1,50', preco: 1.5, categoria: 'Doces', emoji: '🍫', estoque: 50 },
@@ -29,83 +33,114 @@ const CARDAPIO_PADRAO = [
   { id: 'prod-9', nome: 'Sorvete milho verde e chocolate', descricao: 'R$ 5,00', preco: 5, categoria: 'Sorvetes', emoji: '🍦', estoque: 50 },
   { id: 'prod-10', nome: 'Sorvete de frutas — Brasileirinho', descricao: 'R$ 3,00 cada — leve 2 sorvetes de frutas por R$ 5,00', preco: 3, categoria: 'Sorvetes', emoji: '🍧', estoque: 50, promo: { qtd: 2, preco: 5, grupo: 'sorvete-frutas' } },
   { id: 'prod-17', nome: 'Sorvete de frutas — Mini saia', descricao: 'R$ 3,00 cada — leve 2 sorvetes de frutas por R$ 5,00', preco: 3, categoria: 'Sorvetes', emoji: '🍨', estoque: 50, promo: { qtd: 2, preco: 5, grupo: 'sorvete-frutas' } },
-
-  // Produtos citados nas contas antigas, para dar suporte a elas e a novos pedidos.
   { id: 'prod-11', nome: 'Amendoim alho', descricao: 'Pacotinho de amendoim com alho', preco: 2.5, categoria: 'Salgados', emoji: '🧄', estoque: 50 },
   { id: 'prod-12', nome: 'Caixa de Bis', descricao: 'Caixa com vários biscoitos — R$ 8,00', preco: 8, categoria: 'Doces', emoji: '📦', estoque: 50 },
   { id: 'prod-16', nome: 'Sorvete milho pequeno', descricao: 'Milho verde pequeno', preco: 5, categoria: 'Sorvetes', emoji: '🌽', estoque: 50 }
 ];
 
-/*
-  Contas já cadastradas. Nomes repetidos foram agrupados na mesma conta
-  ("Tia Sueli"/"Sueli", "Tio Phe", "Tio Anderson", "Tio Altair"/"Altair", "Pastor").
-  Produtos repetidos dentro de uma mesma conta também foram agrupados.
-*/
-function contasIniciais() {
-  return [
-    {
-      id: 'conta-paulinho', nome: 'Paulinho', itens: [
-        { nome: 'Pizza Q/P', quantidade: 1, preco: 30, pago: true }
-      ]
-    },
-    {
-      id: 'conta-sueli', nome: 'Tia Sueli', itens: [
-        { nome: 'Pizza grande Q/P', quantidade: 1, preco: 30, pago: true },
-        { nome: 'Paçoquinha sem chocolate', quantidade: 4, preco: 1.5, pago: false }
-      ]
-    },
-    {
-      id: 'conta-anderson', nome: 'Tio Anderson', itens: [
-        { nome: '2 pizzas Frango e Catupiry + milho pequeno', quantidade: 1, preco: 36, pago: true },
-        { nome: 'Saldo da semana passada', quantidade: 1, preco: 4, pago: true },
-        { nome: 'Doce de leite xupxup', quantidade: 1, preco: 2.5, pago: false },
-        { nome: 'Paçoquinha sem chocolate', quantidade: 1, preco: 1.5, pago: false }
-      ]
-    },
-    {
-      id: 'conta-phe', nome: 'Tio Phe', itens: [
-        { nome: 'Amendoim alho', quantidade: 1, preco: 2.5, pago: false },
-        { nome: 'Paçoquinha sem chocolate', quantidade: 1, preco: 1, pago: false },
-        { nome: '2 pizzas grandes Q/P e milho', quantidade: 1, preco: 40, pago: false }
-      ]
-    },
-    {
-      id: 'conta-altair', nome: 'Tio Altair', itens: [
-        { nome: 'Amendoim alho', quantidade: 2, preco: 2.5, pago: false },
-        { nome: 'Doce de leite xupxup', quantidade: 1, preco: 2.5, pago: false },
-        { nome: 'Paçoquinha sem chocolate', quantidade: 2, preco: 1.5, pago: false }
-      ]
-    },
-    {
-      id: 'conta-mauro', nome: 'Filha do Mauro', itens: [
-        { nome: 'Pizza grande Q/P', quantidade: 1, preco: 35, pago: true }
-      ]
-    },
-    {
-      id: 'conta-pastor', nome: 'Pastor', itens: [
-        { nome: 'Pizza grande Q/P', quantidade: 1, preco: 30, pago: false },
-        { nome: 'Doce de leite xupxup', quantidade: 2, preco: 2.5, pago: false }
-      ]
-    },
-    {
-      id: 'conta-marcelo', nome: 'Marcelo', itens: [
-        { nome: 'Pizza grande Q/P', quantidade: 1, preco: 58, pago: true },
-        { nome: '3 sorvetes mini (cada sabor)', quantidade: 1, preco: 8, pago: true }
-      ]
-    },
-    {
-      id: 'conta-zeila', nome: 'Tia Zéila', itens: [
-        { nome: 'Doce de leite xupxup', quantidade: 2, preco: 2.5, pago: false }
-      ]
-    },
-    {
-      id: 'conta-audrey', nome: 'Audrey', itens: [
-        { nome: 'Paçoquinha sem chocolate', quantidade: 3, preco: 1.5, pago: false },
-        { nome: 'Caixa de Bis', quantidade: 1, preco: 8, pago: false }
-      ]
-    }
-  ];
-}
+// Lista usada para a migração inicial. Cada conta mantém o histórico dos
+// produtos que pegou, com quantidade e preço, conforme a planilha antiga.
+const CONTAS_MIGRADAS = [
+  {
+    nome: 'Audrey',
+    itens: [
+      { nome: 'Paçoquinha sem chocolate', quantidade: 3, preco: 1.5 },
+      { nome: 'Caixa de Bis', quantidade: 1, preco: 8 },
+      { nome: 'Amendoim', quantidade: 4, preco: 2.5 },
+      { nome: 'Paçoquinha sem chocolate', quantidade: 2, preco: 1 },
+      { nome: 'Pingo de leite pequeno', quantidade: 1, preco: 1 }
+    ]
+  },
+  { nome: 'Dilva', itens: [{ nome: 'Bala banana', quantidade: 15, preco: 0.75 }] },
+  { nome: 'Filha do Mauro', itens: [{ nome: 'Pizza grande Q/P', quantidade: 1, preco: 35 }] },
+  {
+    nome: 'jejeco',
+    itens: [
+      { nome: 'Paçoquinha com chocolate', quantidade: 2, preco: 1.5 },
+      { nome: 'Pingo de leite pequeno', quantidade: 2, preco: 1 }
+    ]
+  },
+  {
+    nome: 'Marcelo',
+    itens: [
+      { nome: 'Pizza grande Q/P', quantidade: 1, preco: 58 },
+      { nome: '3 sorvetes mini (cada sabor)', quantidade: 1, preco: 8 }
+    ]
+  },
+  {
+    nome: 'Pastor',
+    itens: [
+      { nome: 'Pizza grande Q/P', quantidade: 1, preco: 30 },
+      { nome: 'Doce de leite xupxup', quantidade: 2, preco: 2.5 },
+      { nome: 'Amendoim alho', quantidade: 3, preco: 2.5 },
+      { nome: 'Paçoquinha com chocolate', quantidade: 1, preco: 1.5 }
+    ]
+  },
+  { nome: 'Paulinho', itens: [{ nome: 'Pizza Q/P', quantidade: 1, preco: 30 }] },
+  {
+    nome: 'Priscila',
+    itens: [
+      { nome: 'Pingo de leite pequeno', quantidade: 3, preco: 1 },
+      { nome: 'Paçoquinha com chocolate', quantidade: 2, preco: 1.5 }
+    ]
+  },
+  { nome: 'seu Luiz', itens: [{ nome: 'Caixa de Bis', quantidade: 1, preco: 8 }] },
+  {
+    nome: 'Silvane',
+    itens: [
+      { nome: 'Pastel', quantidade: 14, preco: 10 },
+      { nome: 'Amendoim alho', quantidade: 1, preco: 2.5 },
+      { nome: 'Paçoquinha sem chocolate', quantidade: 2, preco: 1 }
+    ]
+  },
+  {
+    nome: 'tia Marília',
+    itens: [
+      { nome: 'Paçoquinha com chocolate', quantidade: 4, preco: 1.5 },
+      { nome: 'Pingo de leite pequeno', quantidade: 6, preco: 1 }
+    ]
+  },
+  {
+    nome: 'Tia Sueli',
+    itens: [
+      { nome: 'Pizza grande Q/P', quantidade: 1, preco: 30 },
+      { nome: 'Paçoquinha 0call', quantidade: 4, preco: 1.5 }
+    ]
+  },
+  { nome: 'Tia Zéila', itens: [{ nome: 'Doce de leite xupxup', quantidade: 2, preco: 2.5 }] },
+  {
+    nome: 'Tio Altair',
+    itens: [
+      { nome: 'Amendoim alho', quantidade: 2, preco: 2.5 },
+      { nome: 'Doce de leite xupxup', quantidade: 1, preco: 2.5 },
+      { nome: 'Pingo de leite pequeno', quantidade: 10, preco: 1 },
+      { nome: 'Paçoquinha com chocolate', quantidade: 1, preco: 1.5 },
+      { nome: 'Paçoquinha sem chocolate', quantidade: 1, preco: 1 }
+    ]
+  },
+  {
+    nome: 'Tio Anderson',
+    itens: [
+      { nome: '2 pizzas Frango e Catupiry + milho pequeno', quantidade: 1, preco: 36 },
+      { nome: 'Saldo da semana passada', quantidade: 1, preco: 4 },
+      { nome: 'Doce de leite xupxup', quantidade: 1, preco: 2.5 },
+      { nome: 'Paçoquinha sem chocolate', quantidade: 1, preco: 1.5 }
+    ]
+  },
+  {
+    nome: 'Tio Phe',
+    itens: [
+      { nome: 'Amendoim alho', quantidade: 1, preco: 2.5 },
+      { nome: 'Paçoquinha sem chocolate', quantidade: 5, preco: 1 },
+      { nome: '2 pizzas grandes Q/P e milho', quantidade: 1, preco: 40 },
+      { nome: 'Biz', quantidade: 90, preco: 1 }
+    ]
+  }
+];
+
+const TOTAL_MIGRADO = 629.75;
+const CONFIG_FIREBASE = Object.assign({}, window.CANTINA_FIREBASE_CONFIG || {});
+const NUVEM_CONFIGURADA = Boolean(window.firebase && CONFIG_FIREBASE.apiKey && CONFIG_FIREBASE.projectId);
 
 const $ = (seletor) => document.querySelector(seletor);
 
@@ -127,6 +162,7 @@ const el = {
   filtrosContas: $('#filtros-contas'),
   listaContas: $('#lista-contas'),
   resumoContas: $('#resumo-contas'),
+  tabelaContasCorpo: $('#tabela-contas-corpo'),
   secaoAdmin: $('#admin'),
   adminConteudo: $('#admin-conteudo'),
   formItem: $('#form-item'),
@@ -139,12 +175,49 @@ const el = {
   btnSalvarItem: $('#btn-salvar-item'),
   btnCancelarEdicao: $('#btn-cancelar-edicao'),
   listaAdmin: $('#lista-admin'),
+  listaHistorico: $('#lista-historico'),
   btnLimpar: $('#btn-limpar'),
+  btnExportar: $('#btn-exportar'),
+  btnImportar: $('#btn-importar'),
+  statusSync: $('#status-sincronizacao'),
   toast: $('#toast')
 };
 
-// ---------- Funções auxiliares ----------
+// ---------- Estado ----------
+let db = null;
+let nuvemIniciada = false;
+let statusSincronizacao = NUVEM_CONFIGURADA ? 'conectando' : 'local';
+let docsContas = [];
+let docsLancamentos = [];
+let historicoEventos = [];
+let snapshotContasRecebido = false;
+let snapshotLancamentosRecebido = false;
+let cardapio = ler(CHAVES.cardapio, null);
+let contas = ler(CHAVES.contas, null);
+let carrinho = ler(CHAVES.carrinho, {});
+let tema = ler(CHAVES.tema, 'claro');
+let editandoId = null;
+let filtroAtual = 'Todos';
+let filtroContas = 'todas';
+let contaDestaqueId = null;
+let timerDestaque = null;
+if (!Array.isArray(cardapio)) {
+  cardapio = montarCardapioLocal();
+  salvar(CHAVES.cardapio, cardapio);
+} else {
+  cardapio = cardapio.map(normalizarCardapioItem);
+}
 
+if (!Array.isArray(contas)) {
+  contas = criarContasMigradas('planilha');
+  salvar(CHAVES.semeado, true);
+} else {
+  contas = contas.map((conta) => normalizarConta(conta, conta.id || idConta(conta.nome)));
+}
+
+if (!carrinho || typeof carrinho !== 'object' || Array.isArray(carrinho)) carrinho = {};
+
+// ---------- Funções auxiliares ----------
 function ler(chave, valorPadrao) {
   try {
     const dado = localStorage.getItem(chave);
@@ -183,76 +256,282 @@ function normalizarNome(nome) {
     .trim();
 }
 
+function slug(texto) {
+  return String(texto || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function idConta(nome) {
+  return normalizarNome(nome).replace(/\s+/g, '-') || 'conta-sem-nome';
+}
+
+function idLancamento(contaId, nome, preco) {
+  return `${contaId}-${slug(nome) || 'item'}-${Number(preco).toFixed(2).replace('.', '-')}`;
+}
+
+function timestampParaNumero(valor) {
+  if (!valor) return null;
+  if (typeof valor === 'number') return valor;
+  if (valor instanceof Date) return valor.getTime();
+  if (typeof valor.toDate === 'function') return valor.toDate().getTime();
+  if (typeof valor.seconds === 'number') return valor.seconds * 1000;
+  const data = new Date(valor);
+  return Number.isNaN(data.getTime()) ? null : data.getTime();
+}
+
+function carimboServidor() {
+  return db ? firebase.firestore.FieldValue.serverTimestamp() : Date.now();
+}
+
+function incremento(valor) {
+  return db ? firebase.firestore.FieldValue.increment(valor) : valor;
+}
+
 let timerToast;
 function mostrarMensagem(texto) {
+  if (!el.toast) return;
   el.toast.textContent = texto;
   el.toast.classList.add('visivel');
   clearTimeout(timerToast);
-  timerToast = setTimeout(() => el.toast.classList.remove('visivel'), 3200);
+  timerToast = setTimeout(() => el.toast.classList.remove('visivel'), 3600);
 }
 
-// ---------- Estado ----------
-let cardapioCustom = ler(CHAVES.cardapioCustom, []);
-let cardapioEditados = ler(CHAVES.cardapioEditados, {});
-let cardapioExcluidos = ler(CHAVES.cardapioExcluidos, []);
-let cardapioEstoque = ler(CHAVES.cardapioEstoque, {});
-let contas = ler(CHAVES.contas, null);
-let carrinho = ler(CHAVES.carrinho, {}); // { "id-do-item": quantidade }
-let tema = ler(CHAVES.tema, 'claro');
-let editandoId = null;
-let filtroAtual = 'Todos';
-let filtroContas = 'todas';
-let contaDestaqueId = null;
-let timerDestaque = null;
+function atualizarStatusSync() {
+  if (!el.statusSync) return;
+  const estados = {
+    local: {
+      titulo: 'Modo local',
+      texto: 'Configure o Firebase para sincronizar entre dispositivos.'
+    },
+    conectando: {
+      titulo: 'Conectando',
+      texto: 'Buscando as contas atualizadas no banco...'
+    },
+    online: {
+      titulo: 'Tempo real',
+      texto: 'Contas e cardápio sincronizados entre todos os dispositivos.'
+    },
+    offline: {
+      titulo: 'Sem conexão',
+      texto: 'Mostrando os últimos dados salvos. As alterações serão enviadas quando a internet voltar.'
+    }
+  };
+  const estado = estados[statusSincronizacao] || estados.local;
+  el.statusSync.dataset.estado = statusSincronizacao;
+  el.statusSync.innerHTML = `<strong>${escapar(estado.titulo)}</strong><span>${escapar(estado.texto)}</span>`;
+}
 
-if (!Array.isArray(cardapioCustom)) cardapioCustom = [];
-if (!cardapioEditados || typeof cardapioEditados !== 'object') cardapioEditados = {};
-if (!Array.isArray(cardapioExcluidos)) cardapioExcluidos = [];
-if (!cardapioEstoque || typeof cardapioEstoque !== 'object') cardapioEstoque = {};
-if (!Array.isArray(contas)) {
-  contas = contasIniciais();
+// ---------- Normalização dos dados ----------
+function normalizarCardapioItem(item) {
+  const normalizado = {
+    id: String(item.id || 'prod-' + Date.now()),
+    nome: String(item.nome || 'Item'),
+    descricao: String(item.descricao || ''),
+    preco: Number(item.preco) || 0,
+    categoria: String(item.categoria || 'Outros'),
+    emoji: String(item.emoji || '🍽️'),
+    estoque: Math.max(0, Number(item.estoque) || 0)
+  };
+  if (item.promo && Number(item.promo.qtd) > 0) {
+    normalizado.promo = { ...item.promo };
+  }
+  return normalizado;
+}
+
+function normalizarLancamento(dados, id) {
+  return {
+    id: String(id || dados.id || 'item-' + Date.now()),
+    contaId: String(dados.contaId || ''),
+    nome: String(dados.nome || 'Item'),
+    quantidade: Math.max(1, Number(dados.quantidade) || 1),
+    preco: Number(dados.preco) || 0,
+    pago: dados.pago === true,
+    criadoEm: timestampParaNumero(dados.criadoEm),
+    atualizadoEm: timestampParaNumero(dados.atualizadoEm)
+  };
+}
+
+function totalConta(conta) {
+  return (conta.itens || []).reduce((total, item) =>
+    total + (Number(item.preco) || 0) * (Number(item.quantidade) || 0), 0);
+}
+
+function totalAbertoConta(conta) {
+  return (conta.itens || []).filter((item) => !item.pago).reduce((total, item) =>
+    total + (Number(item.preco) || 0) * (Number(item.quantidade) || 0), 0);
+}
+
+function qtdItensConta(conta) {
+  return (conta.itens || []).reduce((soma, item) => soma + (Number(item.quantidade) || 0), 0);
+}
+
+function resumoItens(conta) {
+  return (conta.itens || []).map((item) =>
+    `${Number(item.quantidade)}× ${item.nome}`).join(', ');
+}
+
+function statusConta(conta) {
+  if (!conta.itens || !conta.itens.length) return 'aberto';
+  const pagos = conta.itens.filter((item) => item.pago).length;
+  if (pagos === conta.itens.length) return 'pago';
+  if (pagos === 0) return 'aberto';
+  return 'parcial';
+}
+
+function finalizarConta(conta) {
+  conta.total = totalConta(conta);
+  conta.totalAberto = totalAbertoConta(conta);
+  conta.qtdItens = qtdItensConta(conta);
+  conta.status = statusConta(conta);
+  conta.itensResumo = resumoItens(conta);
+  if (!conta.atualizadoEm) conta.atualizadoEm = Date.now();
+  return conta;
+}
+
+function normalizarConta(dados, id) {
+  const conta = {
+    id: String(id || dados.id || idConta(dados.nome)),
+    nome: String(dados.nome || 'Sem nome').trim(),
+    itens: Array.isArray(dados.itens)
+      ? dados.itens.map((item, indice) => normalizarLancamento(item, item.id || 'item-' + indice))
+      : [],
+    migradoDe: dados.migradoDe || 'pedido',
+    criadoEm: timestampParaNumero(dados.criadoEm),
+    atualizadoEm: timestampParaNumero(dados.atualizadoEm) || Date.now()
+  };
+  return finalizarConta(conta);
+}
+
+function montarCardapioLocal() {
+  const custom = ler(CHAVES.cardapioCustom, []);
+  const editados = ler(CHAVES.cardapioEditados, {});
+  const excluidos = ler(CHAVES.cardapioExcluidos, []);
+  const estoque = ler(CHAVES.cardapioEstoque, {});
+  const customValidos = Array.isArray(custom) ? custom : [];
+  const editadosValidos = editados && typeof editados === 'object' ? editados : {};
+  const excluidosValidos = Array.isArray(excluidos) ? excluidos : [];
+  const estoqueValido = estoque && typeof estoque === 'object' ? estoque : {};
+
+  return [...CARDAPIO_PADRAO, ...customValidos]
+    .filter((item) => item && !excluidosValidos.includes(item.id))
+    .map((item) => {
+      const final = { ...item, ...(editadosValidos[item.id] || {}) };
+      if (Object.prototype.hasOwnProperty.call(estoqueValido, item.id)) {
+        final.estoque = estoqueValido[item.id];
+      }
+      return normalizarCardapioItem(final);
+    });
+}
+
+function criarContasMigradas(origem = 'planilha') {
+  return CONTAS_MIGRADAS.map(({ nome, itens }) => {
+    const id = idConta(nome);
+    const detalhados = (itens || []).map((item, indice) => ({
+      id: `migrado-${id}-${indice}`,
+      contaId: id,
+      nome: item.nome,
+      quantidade: Number(item.quantidade) || 1,
+      preco: Number(item.preco) || 0,
+      pago: item.pago === true,
+      criadoEm: Date.now(),
+      atualizadoEm: Date.now()
+    }));
+
+    return finalizarConta({
+      id,
+      nome,
+      itens: detalhados,
+      migradoDe: origem,
+      atualizadoEm: Date.now()
+    });
+  });
+}
+
+// Se o navegador tiver exatamente as 16 contas atuais, migra os detalhes e
+// os pagamentos reais. Caso contrário, usa o histórico detalhado da planilha.
+function contaLocalValidaParaMigracao() {
+  // Contas semeadas pelo próprio site não contam como histórico real: elas não
+  // têm os pagamentos antigos e não devem substituir os dados do banco.
+  if (ler(CHAVES.semeado, false)) return null;
+
+  const locais = ler(CHAVES.contas, null);
+  if (!Array.isArray(locais) || locais.length !== CONTAS_MIGRADAS.length) return null;
+
+  const total = locais.reduce((soma, conta) => soma + totalConta(conta), 0);
+  if (Math.abs(total - TOTAL_MIGRADO) > 0.02) return null;
+
+  return locais.map((conta) => {
+    const normalizada = normalizarConta({ ...conta, migradoDe: 'navegador' }, idConta(conta.nome));
+    normalizada.itens = normalizada.itens.map((item, indice) => ({
+      ...item,
+      id: 'migrado-' + normalizada.id + '-' + indice
+    }));
+    return finalizarConta(normalizada);
+  });
+}
+
+function salvarContas() {
   salvar(CHAVES.contas, contas);
 }
-if (!carrinho || typeof carrinho !== 'object' || Array.isArray(carrinho)) carrinho = {};
-
-// ---------- Cardápio ----------
-
-function montarCardapio() {
-  const itens = [...CARDAPIO_PADRAO, ...cardapioCustom]
-    .filter((item) => !cardapioExcluidos.includes(item.id));
-
-  return itens.map((item) => {
-    const editado = cardapioEditados[item.id] || {};
-    const final = { ...item, ...editado };
-    if (Object.prototype.hasOwnProperty.call(cardapioEstoque, item.id)) {
-      final.estoque = cardapioEstoque[item.id];
-    }
-    return { ...final, estoque: Number(final.estoque) || 0 };
-  });
-}
-
-let cardapio = montarCardapio();
 
 function salvarCardapio() {
-  salvar(CHAVES.cardapioCustom, cardapioCustom);
-  salvar(CHAVES.cardapioEditados, cardapioEditados);
-  salvar(CHAVES.cardapioExcluidos, cardapioExcluidos);
-  salvar(CHAVES.cardapioEstoque, cardapioEstoque);
+  salvar(CHAVES.cardapio, cardapio);
 }
 
-function recarregarCardapio() {
-  cardapio = montarCardapio();
+function aplicarContaLocal(conta) {
+  const indice = contas.findIndex((item) => item.id === conta.id);
+  if (indice >= 0) contas[indice] = conta;
+  else contas.push(conta);
+  salvarContas();
 }
 
-function darBaixaNoEstoque(itens) {
+function aplicarCardapio(itens) {
+  cardapio = itens.map(normalizarCardapioItem);
+  salvarCardapio();
+}
+
+function baixarEstoqueLocal(itens) {
   itens.forEach(({ item, quantidade }) => {
-    const atual = Number(cardapioEstoque[item.id] ?? item.estoque) || 0;
-    cardapioEstoque[item.id] = Math.max(0, atual - quantidade);
+    const produto = cardapio.find((produtoAtual) => produtoAtual.id === item.id);
+    if (!produto) return;
+    produto.estoque = Math.max(0, (Number(produto.estoque) || 0) - (Number(quantidade) || 0));
   });
-  salvar(CHAVES.cardapioEstoque, cardapioEstoque);
-  recarregarCardapio();
+  salvarCardapio();
 }
 
+function adicionarItensNaConta(conta, itens) {
+  itens.forEach(({ item, quantidade, quantidadeGrupo }) => {
+    const qtd = Number(quantidade) || 0;
+    if (qtd <= 0) return;
+    const preco = precoUnitarioItem(item, quantidadeGrupo || qtd);
+    const existente = conta.itens.find((linha) =>
+      linha.nome === item.nome && Number(linha.preco) === preco);
+
+    if (existente) {
+      existente.quantidade = (Number(existente.quantidade) || 0) + qtd;
+      existente.pago = false;
+      existente.atualizadoEm = Date.now();
+    } else {
+      conta.itens.push({
+        id: idLancamento(conta.id, item.nome, preco),
+        contaId: conta.id,
+        nome: item.nome,
+        quantidade: qtd,
+        preco,
+        pago: false,
+        criadoEm: Date.now(),
+        atualizadoEm: Date.now()
+      });
+    }
+  });
+  conta.atualizadoEm = Date.now();
+  return finalizarConta(conta);
+}
+
+// ---------- Cardápio ----------
 // Promoção "leve 2 sorvetes de frutas por R$ 5,00", válida entre os dois sabores.
 function quantidadesPorGrupo(itens) {
   const grupos = {};
@@ -323,7 +602,6 @@ function renderizarCardapio() {
 }
 
 // ---------- Carrinho ----------
-
 function itensDoCarrinho() {
   const itens = Object.entries(carrinho)
     .map(([id, quantidade]) => {
@@ -406,28 +684,6 @@ function fecharCarrinho() {
 }
 
 // ---------- Contas ----------
-
-function salvarContas() {
-  salvar(CHAVES.contas, contas);
-}
-
-function totalConta(conta) {
-  return conta.itens.reduce((total, item) => total + (Number(item.preco) || 0) * (Number(item.quantidade) || 0), 0);
-}
-
-function statusConta(conta) {
-  if (!conta.itens.length) return 'aberto';
-  const pagos = conta.itens.filter((item) => item.pago).length;
-  if (pagos === conta.itens.length) return 'pago';
-  if (pagos === 0) return 'aberto';
-  return 'parcial';
-}
-
-function buscarConta(nome) {
-  const chave = normalizarNome(nome);
-  return contas.find((conta) => normalizarNome(conta.nome) === chave);
-}
-
 function textoAtualizacao(conta) {
   const data = new Date(conta.atualizadoEm);
   if (!conta.atualizadoEm || Number.isNaN(data.getTime())) return '';
@@ -464,39 +720,10 @@ function destacarConta(conta, mensagem) {
   }, 6000);
 }
 
-function registrarPedido(nome, itens) {
-  if (!nome || !itens.length) return null;
-
-  let conta = buscarConta(nome);
-  const novaConta = !conta;
-  if (!conta) {
-    conta = { id: 'conta-' + Date.now(), nome: nome.trim(), itens: [] };
-    contas.push(conta);
-  }
-
-  const valorAdicionado = itens.reduce((total, { item, quantidade, quantidadeGrupo }) =>
-    total + precoTotalItem(item, quantidade, quantidadeGrupo || quantidade), 0);
-
-  itens.forEach(({ item, quantidade, quantidadeGrupo }) => {
-    const precoUnitario = precoUnitarioItem(item, quantidadeGrupo || quantidade);
-    const existing = conta.itens.find((linha) =>
-      linha.nome === item.nome && Number(linha.preco) === precoUnitario);
-    if (existing) {
-      existing.quantidade = (Number(existing.quantidade) || 0) + quantidade;
-      existing.pago = false;
-    } else {
-      conta.itens.push({
-        nome: item.nome,
-        quantidade,
-        preco: precoUnitario,
-        pago: false
-      });
-    }
-  });
-
-  conta.atualizadoEm = Date.now();
-  salvarContas();
-  return { conta, valorAdicionado, novaConta };
+function rotuloStatus(status) {
+  if (status === 'pago') return '✅ Pago';
+  if (status === 'parcial') return '🟡 Parcial';
+  return '⏳ Em aberto';
 }
 
 function renderizarNomes() {
@@ -515,9 +742,30 @@ function renderizarFiltrosContas() {
 function renderizarContas() {
   const todas = [...contas].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   const pagas = todas.filter((conta) => statusConta(conta) === 'pago').length;
+  const totalGeral = todas.reduce((soma, conta) => soma + totalConta(conta), 0);
+  const abertoGeral = todas.reduce((soma, conta) => soma + totalAbertoConta(conta), 0);
+
   el.resumoContas.textContent = todas.length
-    ? `${todas.length} ${todas.length === 1 ? 'conta cadastrada' : 'contas cadastradas'} • ${pagas} ${pagas === 1 ? 'paga' : 'pagas'} • total ${dinheiro(todas.reduce((soma, conta) => soma + totalConta(conta), 0))}`
+    ? `${todas.length} ${todas.length === 1 ? 'conta cadastrada' : 'contas cadastradas'} • ${pagas} ${pagas === 1 ? 'paga' : 'pagas'} • total ${dinheiro(totalGeral)} • em aberto ${dinheiro(abertoGeral)}`
     : 'Nenhuma conta ainda.';
+
+  if (el.tabelaContasCorpo) {
+    el.tabelaContasCorpo.innerHTML = todas.length
+      ? todas.map((conta) => {
+          const status = statusConta(conta);
+          const aberto = totalAbertoConta(conta);
+          const itens = resumoItens(conta);
+          return `
+            <tr>
+              <td><strong>${escapar(conta.nome)}</strong><small>${escapar(itens || 'Sem itens')}</small></td>
+              <td><span class="conta-status status-${status}">${rotuloStatus(status)}</span></td>
+              <td>${qtdItensConta(conta)}</td>
+              <td>${dinheiro(totalConta(conta))}</td>
+              <td>${dinheiro(aberto)}</td>
+            </tr>`;
+        }).join('')
+      : '<tr><td colspan="5" class="vazio-tabela">Nenhuma conta registrada.</td></tr>';
+  }
 
   const visiveis = todas.filter((conta) => {
     const status = statusConta(conta);
@@ -536,10 +784,9 @@ function renderizarContas() {
 
   el.listaContas.innerHTML = visiveis.map((conta) => {
     const status = statusConta(conta);
-    const statusTexto = status === 'pago' ? '✅ Pago' : status === 'parcial' ? '🟡 Parcial' : '⏳ Em aberto';
-    const pagoTotal = conta.itens.every((item) => item.pago);
+    const pagoTotal = conta.itens.length > 0 && conta.itens.every((item) => item.pago);
 
-    const linhas = conta.itens.map((item, indice) => `
+    const linhas = conta.itens.map((item) => `
       <div class="conta-item ${item.pago ? 'item-pago' : 'item-aberto'}">
         <span class="nome-item"><strong>${Number(item.quantidade)}× ${escapar(item.nome)}</strong>
           <small>${dinheiro(item.preco)} cada${item.pago ? ' • pago' : ' • em aberto'}</small>
@@ -547,10 +794,10 @@ function renderizarContas() {
         <span class="valor-item">${dinheiro((Number(item.preco) || 0) * (Number(item.quantidade) || 0))}</span>
         <span class="item-acoes">
           <input type="checkbox" class="pago-check" data-acao="toggle-pago"
-                 data-conta="${escapar(conta.id)}" data-index="${indice}"
+                 data-conta="${escapar(conta.id)}" data-item="${escapar(item.id)}"
                  ${item.pago ? 'checked' : ''} title="Marcar como pago">
           <button type="button" class="remover-item" data-acao="remover-item-conta"
-                  data-conta="${escapar(conta.id)}" data-index="${indice}" title="Remover item">✕</button>
+                  data-conta="${escapar(conta.id)}" data-item="${escapar(item.id)}" title="Remover item">✕</button>
         </span>
       </div>`).join('');
 
@@ -564,7 +811,7 @@ function renderizarContas() {
             <h3>👤 ${escapar(conta.nome)}</h3>
             ${atualizacao ? `<small class="conta-atualizacao">🕒 ${escapar(atualizacao)}</small>` : ''}
           </div>
-          <span class="conta-status status-${status}">${statusTexto}</span>
+          <span class="conta-status status-${status}">${rotuloStatus(status)}</span>
         </div>
         <div class="conta-itens">${linhas || '<p class="secao-sub">Conta sem itens.</p>'}</div>
         <div class="conta-rodape">
@@ -592,7 +839,651 @@ function renderizarContas() {
   }).join('');
 }
 
-function finalizarPedido(evento) {
+// ---------- Sincronização com o Firestore ----------
+function iniciarFirebase() {
+  if (!NUVEM_CONFIGURADA) {
+    statusSincronizacao = 'local';
+    atualizarStatusSync();
+    return;
+  }
+
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(CONFIG_FIREBASE);
+    db = firebase.firestore();
+
+    // Mantém os dados em cache e permite abrir o site mesmo sem internet.
+    db.enablePersistence({ synchronizeTabs: true }).catch((erro) => {
+      console.warn('Cache offline do Firestore indisponível:', erro);
+    });
+
+    statusSincronizacao = 'conectando';
+    atualizarStatusSync();
+    iniciarSincronizacao();
+  } catch (erro) {
+    console.error('Não foi possível iniciar o Firebase:', erro);
+    db = null;
+    statusSincronizacao = 'local';
+    atualizarStatusSync();
+    mostrarMensagem('Firebase não configurado corretamente. Usando o modo local.');
+  }
+}
+
+async function iniciarSincronizacao() {
+  if (!db || nuvemIniciada) return;
+  nuvemIniciada = true;
+
+  try {
+    await garantirDadosIniciaisNuvem();
+  } catch (erro) {
+    console.warn('Não foi possível preparar os dados iniciais agora:', erro);
+  }
+
+  ouvirContas();
+  ouvirLancamentos();
+  ouvirCardapio();
+  ouvirHistorico();
+}
+
+async function garantirDadosIniciaisNuvem() {
+  const estadoRef = db.collection('config').doc('estado');
+  let estado;
+  try {
+    estado = await estadoRef.get({ source: 'server' });
+  } catch (erro) {
+    console.warn('Sem conexão para verificar a migração inicial:', erro);
+    return;
+  }
+
+  if (!estado.exists) {
+    const locais = contaLocalValidaParaMigracao();
+    const base = locais || criarContasMigradas('planilha');
+    const batch = db.batch();
+
+    base.forEach((conta) => {
+      batch.set(db.collection('contas').doc(conta.id), {
+        nome: conta.nome,
+        nomeNormalizado: idConta(conta.nome),
+        criadoEm: carimboServidor(),
+        atualizadoEm: carimboServidor(),
+        migradoDe: conta.migradoDe || 'planilha'
+      });
+
+      conta.itens.forEach((item, indice) => {
+        batch.set(db.collection('lancamentos').doc(`migrado-${conta.id}-${indice}`), {
+          contaId: conta.id,
+          contaNome: conta.nome,
+          nome: item.nome,
+          quantidade: item.quantidade,
+          preco: item.preco,
+          pago: item.pago === true,
+          criadoEm: carimboServidor(),
+          atualizadoEm: carimboServidor()
+        });
+      });
+    });
+
+    CARDAPIO_PADRAO.forEach((item) => {
+      batch.set(db.collection('cardapio').doc(item.id), {
+        ...item,
+        atualizadoEm: carimboServidor()
+      });
+    });
+
+    batch.set(estadoRef, {
+      migracaoInicial: true,
+      cardapioInicial: true,
+      contasMigradas: base.length,
+      origem: locais ? 'navegador' : 'planilha',
+      criadoEm: carimboServidor(),
+      versao: 1
+    });
+
+    await batch.commit();
+    mostrarMensagem(locais
+      ? 'As contas deste navegador foram enviadas para o banco.'
+      : '16 contas foram migradas para o banco.');
+    return;
+  }
+
+  const dadosEstado = estado.data() || {};
+  if (!dadosEstado.cardapioInicial) {
+    const batch = db.batch();
+    CARDAPIO_PADRAO.forEach((item) => {
+      batch.set(db.collection('cardapio').doc(item.id), {
+        ...item,
+        atualizadoEm: carimboServidor()
+      });
+    });
+    batch.set(estadoRef, { cardapioInicial: true, atualizadoEm: carimboServidor() }, { merge: true });
+    await batch.commit();
+  }
+}
+
+function ouvirContas() {
+  db.collection('contas').onSnapshot({ includeMetadataChanges: true }, (snapshot) => {
+    docsContas = snapshot.docs;
+    snapshotContasRecebido = true;
+    statusSincronizacao = snapshot.metadata.fromCache ? 'offline' : 'online';
+    atualizarStatusSync();
+    tentarReconstruirContas();
+  }, (erro) => {
+    console.error('Erro ao ouvir as contas:', erro);
+    statusSincronizacao = 'offline';
+    atualizarStatusSync();
+  });
+}
+
+function ouvirLancamentos() {
+  db.collection('lancamentos').onSnapshot({ includeMetadataChanges: true }, (snapshot) => {
+    docsLancamentos = snapshot.docs;
+    snapshotLancamentosRecebido = true;
+    statusSincronizacao = snapshot.metadata.fromCache ? 'offline' : 'online';
+    atualizarStatusSync();
+    tentarReconstruirContas();
+  }, (erro) => {
+    console.error('Erro ao ouvir os lançamentos:', erro);
+    statusSincronizacao = 'offline';
+    atualizarStatusSync();
+  });
+}
+
+function ouvirCardapio() {
+  db.collection('cardapio').onSnapshot((snapshot) => {
+    if (snapshot.empty && snapshot.metadata.fromCache) return;
+    aplicarCardapio(snapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id })));
+    renderizarFiltros();
+    renderizarCardapio();
+    renderizarCarrinho();
+    renderizarContas();
+    renderizarListaAdmin();
+  }, (erro) => {
+    console.error('Erro ao ouvir o cardápio:', erro);
+  });
+}
+
+function ouvirHistorico() {
+  db.collection('historico').orderBy('criadoEm', 'desc').limit(40).onSnapshot((snapshot) => {
+    historicoEventos = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    renderizarHistorico();
+  }, (erro) => {
+    console.error('Erro ao ouvir o histórico:', erro);
+  });
+}
+
+function renderizarHistorico() {
+  if (!el.listaHistorico) return;
+
+  if (!db) {
+    el.listaHistorico.innerHTML = '<p class="vazio">O histórico com desfazer fica disponível quando o Firebase estiver configurado.</p>';
+    return;
+  }
+
+  if (!historicoEventos.length) {
+    el.listaHistorico.innerHTML = '<p class="vazio">Nenhuma alteração registrada ainda.</p>';
+    return;
+  }
+
+  el.listaHistorico.innerHTML = historicoEventos.map((evento) => {
+    const data = timestampParaNumero(evento.criadoEm);
+    const quando = data
+      ? new Intl.DateTimeFormat('pt-BR', {
+          day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+        }).format(new Date(data))
+      : 'agora';
+
+    return `
+      <div class="historico-evento ${evento.desfeito ? 'evento-desfeito' : ''}">
+        <div>
+          <strong>${escapar(evento.descricao || 'Alteração')}</strong>
+          <small>🕒 ${escapar(quando)}${evento.desfeito ? ' • já desfeito' : ''}</small>
+        </div>
+        ${evento.desfeito
+          ? '<span class="tag-desfeito">Desfeito</span>'
+          : evento.semDesfazer
+            ? '<span class="tag-desfeito">Importação</span>'
+            : `<button type="button" class="botao-secundario botao-desfazer" data-acao="desfazer" data-id="${escapar(evento.id)}">↩️ Desfazer</button>`}
+      </div>`;
+  }).join('');
+}
+
+async function desfazerEvento(eventoId) {
+  const evento = historicoEventos.find((item) => item.id === eventoId);
+  if (!evento || evento.desfeito || !db) return;
+
+  const dados = evento.dados || {};
+
+  if (evento.tipo === 'pedido') {
+    const itens = Array.isArray(dados.itens) ? dados.itens : [];
+    await db.runTransaction(async (transacao) => {
+      const refs = itens.map((item) => db.collection('lancamentos').doc(item.lancamentoId));
+      const snapshots = [];
+      for (const ref of refs) snapshots.push(await transacao.get(ref));
+
+      snapshots.forEach((snapshot, indice) => {
+        if (!snapshot.exists) return;
+        const quantidade = Number(itens[indice].quantidade) || 0;
+        const atual = Number(snapshot.data().quantidade) || 0;
+        if (atual - quantidade <= 0) transacao.delete(refs[indice]);
+        else transacao.update(refs[indice], {
+          quantidade: atual - quantidade,
+          atualizadoEm: carimboServidor()
+        });
+      });
+
+      itens.forEach((item) => {
+        if (!item.produtoId) return;
+        transacao.set(db.collection('cardapio').doc(item.produtoId), {
+          estoque: incremento(Number(item.quantidade) || 0),
+          atualizadoEm: carimboServidor()
+        }, { merge: true });
+      });
+    });
+  }
+
+  if (evento.tipo === 'pagamento') {
+    await db.collection('lancamentos').doc(dados.lancamentoId).update({
+      pago: dados.anterior === true,
+      atualizadoEm: carimboServidor()
+    });
+  }
+
+  if (evento.tipo === 'pagamento-conta') {
+    const batch = db.batch();
+    (dados.itens || []).forEach((item) => {
+      batch.update(db.collection('lancamentos').doc(item.id), {
+        pago: item.anterior === true,
+        atualizadoEm: carimboServidor()
+      });
+    });
+    await batch.commit();
+  }
+
+  if (evento.tipo === 'remocao-item') {
+    const lancamento = dados.lancamento || {};
+    await db.collection('lancamentos').doc(lancamento.id).set({
+      contaId: lancamento.contaId,
+      contaNome: lancamento.contaNome,
+      nome: lancamento.nome,
+      quantidade: Number(lancamento.quantidade) || 1,
+      preco: Number(lancamento.preco) || 0,
+      pago: lancamento.pago === true,
+      criadoEm: carimboServidor(),
+      atualizadoEm: carimboServidor()
+    });
+  }
+
+  if (evento.tipo === 'exclusao-conta') {
+    const conta = dados.conta || {};
+    const batch = db.batch();
+    batch.set(db.collection('contas').doc(conta.id), {
+      nome: conta.nome,
+      nomeNormalizado: conta.id,
+      migradoDe: conta.migradoDe || 'pedido',
+      criadoEm: carimboServidor(),
+      atualizadoEm: carimboServidor()
+    });
+    (dados.itens || []).forEach((item) => {
+      batch.set(db.collection('lancamentos').doc(item.id), {
+        contaId: conta.id,
+        contaNome: conta.nome,
+        nome: item.nome,
+        quantidade: Number(item.quantidade) || 1,
+        preco: Number(item.preco) || 0,
+        pago: item.pago === true,
+        criadoEm: carimboServidor(),
+        atualizadoEm: carimboServidor()
+      });
+    });
+    await batch.commit();
+  }
+
+  if (evento.tipo === 'produto-salvar') {
+    const ref = db.collection('cardapio').doc(dados.itemId);
+    if (dados.anterior) {
+      await ref.set({ ...dados.anterior, atualizadoEm: carimboServidor() });
+    } else {
+      await ref.delete();
+    }
+  }
+
+  if (evento.tipo === 'produto-excluir') {
+    await db.collection('cardapio').doc(dados.item.id).set({
+      ...dados.item,
+      atualizadoEm: carimboServidor()
+    });
+  }
+
+  if (evento.tipo === 'cardapio-restaurar') {
+    const snapshot = await db.collection('cardapio').get();
+    const batch = db.batch();
+    snapshot.docs.forEach((doc) => batch.delete(doc.ref));
+    (dados.anterior || []).forEach((item) => {
+      batch.set(db.collection('cardapio').doc(item.id), {
+        ...item,
+        atualizadoEm: carimboServidor()
+      });
+    });
+    await batch.commit();
+  }
+
+  await db.collection('historico').doc(eventoId).update({
+    desfeito: true,
+    desfeitoEm: carimboServidor()
+  });
+
+  mostrarMensagem('Alteração desfeita.');
+}
+
+function tentarReconstruirContas() {
+  if (!snapshotContasRecebido || !snapshotLancamentosRecebido) return;
+  reconstruirContasDaNuvem();
+}
+
+function reconstruirContasDaNuvem() {
+  const mapa = new Map();
+
+  docsContas.forEach((doc) => {
+    const dados = doc.data();
+    mapa.set(doc.id, {
+      id: doc.id,
+      nome: String(dados.nome || doc.id),
+      itens: [],
+      migradoDe: dados.migradoDe || 'pedido',
+      criadoEm: timestampParaNumero(dados.criadoEm),
+      atualizadoEm: timestampParaNumero(dados.atualizadoEm)
+    });
+  });
+
+  docsLancamentos.forEach((doc) => {
+    const dados = doc.data();
+    if (!dados.contaId) return;
+
+    if (!mapa.has(dados.contaId)) {
+      mapa.set(dados.contaId, {
+        id: dados.contaId,
+        nome: String(dados.contaNome || dados.contaId),
+        itens: [],
+        migradoDe: 'pedido',
+        atualizadoEm: null
+      });
+    }
+
+    const conta = mapa.get(dados.contaId);
+    const item = normalizarLancamento(dados, doc.id);
+    conta.itens.push(item);
+    if (!conta.nome || conta.nome === conta.id) {
+      conta.nome = String(dados.contaNome || conta.nome);
+    }
+    const atualizacao = item.atualizadoEm || item.criadoEm;
+    if (atualizacao && (!conta.atualizadoEm || atualizacao > conta.atualizadoEm)) {
+      conta.atualizadoEm = atualizacao;
+    }
+  });
+
+  contas = [...mapa.values()].map(finalizarConta);
+  salvarContas();
+  renderizarContas();
+  renderizarNomes();
+}
+
+// ---------- Gravação local e remota ----------
+function registrarPedidoLocal(nome, itens, valorAdicionado) {
+  const id = idConta(nome);
+  const existente = contas.find((conta) => conta.id === id);
+  const conta = existente
+    ? normalizarConta(existente, id)
+    : normalizarConta({ nome, itens: [], atualizadoEm: Date.now() }, id);
+
+  adicionarItensNaConta(conta, itens);
+  aplicarContaLocal(conta);
+  baixarEstoqueLocal(itens);
+
+  return { conta, valorAdicionado, novaConta: !existente };
+}
+
+async function registrarPedido(nome, itens) {
+  const nomeLimpo = String(nome || '').trim();
+  const itensValidos = itens.filter(({ quantidade }) => (Number(quantidade) || 0) > 0);
+  if (!nomeLimpo || !itensValidos.length) return null;
+
+  const id = idConta(nomeLimpo);
+  const valorAdicionado = itensValidos.reduce((total, { item, quantidade, quantidadeGrupo }) =>
+    total + precoTotalItem(item, quantidade, quantidadeGrupo || quantidade), 0);
+
+  if (!db) return registrarPedidoLocal(nomeLimpo, itensValidos, valorAdicionado);
+
+  const existente = contas.find((conta) => conta.id === id);
+  const contaRef = db.collection('contas').doc(id);
+  const batch = db.batch();
+
+  const dadosConta = {
+    nome: nomeLimpo,
+    nomeNormalizado: id,
+    atualizadoEm: carimboServidor()
+  };
+  if (!existente) {
+    dadosConta.criadoEm = carimboServidor();
+    dadosConta.migradoDe = 'pedido';
+  }
+  batch.set(contaRef, dadosConta, { merge: true });
+
+  const itensEvento = [];
+
+  itensValidos.forEach(({ item, quantidade, quantidadeGrupo }) => {
+    const qtd = Number(quantidade) || 0;
+    const preco = precoUnitarioItem(item, quantidadeGrupo || qtd);
+    const lancamentoId = idLancamento(id, item.nome, preco);
+
+    batch.set(db.collection('lancamentos').doc(lancamentoId), {
+      contaId: id,
+      contaNome: nomeLimpo,
+      nome: item.nome,
+      preco,
+      quantidade: incremento(qtd),
+      pago: false,
+      criadoEm: carimboServidor(),
+      atualizadoEm: carimboServidor()
+    }, { merge: true });
+
+    if (item.id) {
+      batch.set(db.collection('cardapio').doc(item.id), {
+        estoque: incremento(-qtd),
+        atualizadoEm: carimboServidor()
+      }, { merge: true });
+    }
+
+    itensEvento.push({
+      lancamentoId,
+      produtoId: item.id || null,
+      nome: item.nome,
+      quantidade: qtd,
+      preco
+    });
+  });
+
+  batch.set(db.collection('historico').doc(), {
+    tipo: 'pedido',
+    descricao: `Pedido para ${nomeLimpo}: ${itensValidos
+      .map(({ item, quantidade }) => `${Number(quantidade)}× ${item.nome}`)
+      .join(', ')} (+ ${dinheiro(valorAdicionado)})`,
+    contaId: id,
+    contaNome: nomeLimpo,
+    valor: valorAdicionado,
+    desfeito: false,
+    dados: { itens: itensEvento },
+    criadoEm: carimboServidor()
+  });
+
+  await batch.commit();
+
+  // Atualização otimista: a tela reage antes do próximo snapshot do Firestore.
+  const conta = existente
+    ? normalizarConta(existente, id)
+    : normalizarConta({ nome: nomeLimpo, itens: [], atualizadoEm: Date.now() }, id);
+  adicionarItensNaConta(conta, itensValidos);
+  aplicarContaLocal(conta);
+  baixarEstoqueLocal(itensValidos);
+
+  return { conta, valorAdicionado, novaConta: !existente };
+}
+
+async function marcarLancamentoPago(contaId, itemId, pago) {
+  const conta = contas.find((item) => item.id === contaId);
+  const lancamento = conta?.itens.find((item) => item.id === itemId);
+
+  if (db) {
+    const batch = db.batch();
+    batch.update(db.collection('lancamentos').doc(itemId), {
+      pago,
+      atualizadoEm: carimboServidor()
+    });
+    batch.set(db.collection('historico').doc(), {
+      tipo: 'pagamento',
+      descricao: `${conta?.nome || 'Conta'}: ${lancamento?.nome || 'item'} marcado como ${pago ? 'pago' : 'em aberto'}`,
+      contaId,
+      contaNome: conta?.nome || '',
+      desfeito: false,
+      dados: { lancamentoId: itemId, anterior: lancamento ? lancamento.pago === true : !pago },
+      criadoEm: carimboServidor()
+    });
+    await batch.commit();
+  }
+
+  if (lancamento) {
+    lancamento.pago = pago;
+    lancamento.atualizadoEm = Date.now();
+    conta.atualizadoEm = Date.now();
+    finalizarConta(conta);
+    aplicarContaLocal(conta);
+  }
+  renderizarContas();
+}
+
+async function marcarContaPago(contaId, pago) {
+  const conta = contas.find((item) => item.id === contaId);
+  if (!conta) return;
+
+  if (db && conta.itens.length) {
+    const batch = db.batch();
+    conta.itens.forEach((item) => {
+      batch.update(db.collection('lancamentos').doc(item.id), {
+        pago,
+        atualizadoEm: carimboServidor()
+      });
+    });
+    batch.set(db.collection('historico').doc(), {
+      tipo: 'pagamento-conta',
+      descricao: `${conta.nome}: conta marcada como ${pago ? 'paga' : 'em aberto'}`,
+      contaId: conta.id,
+      contaNome: conta.nome,
+      desfeito: false,
+      dados: {
+        itens: conta.itens.map((item) => ({ id: item.id, anterior: item.pago === true }))
+      },
+      criadoEm: carimboServidor()
+    });
+    await batch.commit();
+  }
+
+  conta.itens.forEach((item) => {
+    item.pago = pago;
+    item.atualizadoEm = Date.now();
+  });
+  conta.atualizadoEm = Date.now();
+  finalizarConta(conta);
+  aplicarContaLocal(conta);
+  renderizarContas();
+}
+
+async function removerLancamento(contaId, itemId) {
+  const conta = contas.find((item) => item.id === contaId);
+  const lancamento = conta?.itens.find((item) => item.id === itemId);
+  if (!conta || !lancamento) return;
+
+  if (db) {
+    const batch = db.batch();
+    batch.delete(db.collection('lancamentos').doc(itemId));
+    batch.set(db.collection('historico').doc(), {
+      tipo: 'remocao-item',
+      descricao: `${lancamento.nome} removido da conta de ${conta.nome}`,
+      contaId,
+      contaNome: conta.nome,
+      desfeito: false,
+      dados: {
+        lancamento: {
+          id: itemId,
+          contaId,
+          contaNome: conta.nome,
+          nome: lancamento.nome,
+          quantidade: lancamento.quantidade,
+          preco: lancamento.preco,
+          pago: lancamento.pago === true
+        }
+      },
+      criadoEm: carimboServidor()
+    });
+    await batch.commit();
+  }
+
+  conta.itens = conta.itens.filter((item) => item.id !== itemId);
+  conta.atualizadoEm = Date.now();
+  finalizarConta(conta);
+  aplicarContaLocal(conta);
+  renderizarContas();
+  mostrarMensagem(`${lancamento.nome} removido da conta de ${conta.nome}.`);
+}
+
+async function excluirConta(contaId) {
+  const conta = contas.find((item) => item.id === contaId);
+  if (!conta) return;
+
+  if (db) {
+    const batch = db.batch();
+    conta.itens.forEach((item) => {
+      batch.delete(db.collection('lancamentos').doc(item.id));
+    });
+    batch.delete(db.collection('contas').doc(conta.id));
+    batch.set(db.collection('historico').doc(), {
+      tipo: 'exclusao-conta',
+      descricao: `Conta de ${conta.nome} excluída (${dinheiro(totalConta(conta))})`,
+      contaId: conta.id,
+      contaNome: conta.nome,
+      desfeito: false,
+      dados: {
+        conta: {
+          id: conta.id,
+          nome: conta.nome,
+          migradoDe: conta.migradoDe || 'pedido'
+        },
+        itens: conta.itens.map((item) => ({
+          id: item.id,
+          nome: item.nome,
+          quantidade: item.quantidade,
+          preco: item.preco,
+          pago: item.pago === true
+        }))
+      },
+      criadoEm: carimboServidor()
+    });
+    await batch.commit();
+  }
+
+  contas = contas.filter((item) => item.id !== conta.id);
+  salvarContas();
+  renderizarTudo();
+  mostrarMensagem(`Conta de ${conta.nome} excluída.`);
+}
+
+async function adicionarItemConta(contaId, produtoId, quantidade) {
+  const conta = contas.find((item) => item.id === contaId);
+  const produto = cardapio.find((item) => item.id === produtoId);
+  if (!conta || !produto || quantidade < 1) return null;
+
+  return registrarPedido(conta.nome, [{ item: produto, quantidade, quantidadeGrupo: quantidade }]);
+}
+
+// ---------- Pedido ----------
+async function finalizarPedido(evento) {
   evento.preventDefault();
 
   const itens = itensDoCarrinho();
@@ -611,21 +1502,33 @@ function finalizarPedido(evento) {
     return;
   }
 
-  const pedido = registrarPedido(nome, itens);
-  darBaixaNoEstoque(itens);
-  carrinho = {};
-  salvar(CHAVES.carrinho, carrinho);
+  const textoOriginal = el.btnFinalizar.textContent;
+  el.btnFinalizar.disabled = true;
+  el.btnFinalizar.textContent = 'Registrando...';
 
-  renderizarTudo();
-  fecharCarrinho();
+  try {
+    const pedido = await registrarPedido(nome, itens);
+    if (!pedido) return;
 
-  const acao = pedido.novaConta ? 'Conta criada' : 'Conta atualizada';
-  destacarConta(pedido.conta,
-    `${acao} para ${pedido.conta.nome}: + ${dinheiro(pedido.valorAdicionado)} • total ${dinheiro(totalConta(pedido.conta))}.`);
+    carrinho = {};
+    salvar(CHAVES.carrinho, carrinho);
+    el.nome.value = '';
+    renderizarTudo();
+    fecharCarrinho();
+
+    const acao = pedido.novaConta ? 'Conta criada' : 'Conta atualizada';
+    destacarConta(pedido.conta,
+      `${acao} para ${pedido.conta.nome}: + ${dinheiro(pedido.valorAdicionado)} • total ${dinheiro(totalConta(pedido.conta))}.`);
+  } catch (erro) {
+    console.error('Erro ao registrar o pedido:', erro);
+    mostrarMensagem('Não foi possível registrar o pedido. Tente novamente.');
+  } finally {
+    el.btnFinalizar.textContent = textoOriginal;
+    renderizarCarrinho();
+  }
 }
 
 // ---------- Tema ----------
-
 function aplicarTema() {
   const escuro = tema === 'escuro';
   document.body.classList.toggle('tema-escuro', escuro);
@@ -634,7 +1537,6 @@ function aplicarTema() {
 }
 
 // ---------- Gerenciamento de produtos ----------
-
 function resetarFormItem() {
   editandoId = null;
   el.formItem.reset();
@@ -666,7 +1568,7 @@ function renderizarListaAdmin() {
   }).join('');
 }
 
-function salvarItemAdmin(evento) {
+async function salvarItemAdmin(evento) {
   evento.preventDefault();
 
   const nome = el.itemNome.value.trim();
@@ -691,20 +1593,49 @@ function salvarItemAdmin(evento) {
     emoji: el.itemEmoji.value.trim() || '🍽️'
   };
 
+  const anterior = editandoId
+    ? cardapio.find((item) => item.id === editandoId) || null
+    : null;
+
+  let itemFinal;
   if (editandoId) {
-    cardapioEditados[editandoId] = { ...(cardapioEditados[editandoId] || {}), ...dados };
-    cardapioEstoque[editandoId] = estoque;
+    const atual = cardapio.find((item) => item.id === editandoId);
+    itemFinal = normalizarCardapioItem({ ...atual, ...dados, id: editandoId });
+    cardapio = cardapio.map((item) => item.id === editandoId ? itemFinal : item);
     mostrarMensagem('Produto atualizado!');
   } else {
-    const id = 'custom-' + Date.now();
-    cardapioCustom.push({ id, ...dados });
-    cardapioEstoque[id] = estoque;
+    itemFinal = normalizarCardapioItem({ ...dados, id: 'custom-' + Date.now() });
+    cardapio.push(itemFinal);
     filtroAtual = 'Todos';
     mostrarMensagem('Produto adicionado ao cardápio!');
   }
 
   salvarCardapio();
-  recarregarCardapio();
+
+  if (db) {
+    try {
+      const batch = db.batch();
+      batch.set(db.collection('cardapio').doc(itemFinal.id), {
+        ...itemFinal,
+        atualizadoEm: carimboServidor()
+      }, { merge: true });
+      batch.set(db.collection('historico').doc(), {
+        tipo: 'produto-salvar',
+        descricao: `Produto ${itemFinal.nome} ${anterior ? 'editado' : 'adicionado'}`,
+        desfeito: false,
+        dados: {
+          itemId: itemFinal.id,
+          anterior: anterior ? { ...anterior } : null
+        },
+        criadoEm: carimboServidor()
+      });
+      await batch.commit();
+    } catch (erro) {
+      console.error('Erro ao salvar o produto no banco:', erro);
+      mostrarMensagem('Produto salvo neste navegador, mas não foi enviado ao banco.');
+    }
+  }
+
   resetarFormItem();
   renderizarTudo();
 }
@@ -726,28 +1657,206 @@ function prepararEdicao(id) {
   el.itemNome.focus();
 }
 
-function excluirItem(id) {
+async function excluirItem(id) {
   const item = cardapio.find((produto) => produto.id === id);
   if (!item) return;
   if (!confirm(`Excluir "${item.nome}" do cardápio?`)) return;
 
-  cardapioCustom = cardapioCustom.filter((produto) => produto.id !== id);
-  if (!cardapioExcluidos.includes(id)) cardapioExcluidos.push(id);
-  delete cardapioEditados[id];
-  delete cardapioEstoque[id];
+  cardapio = cardapio.filter((produto) => produto.id !== id);
   delete carrinho[id];
-
-  if (editandoId === id) resetarFormItem();
-
   salvarCardapio();
   salvar(CHAVES.carrinho, carrinho);
-  recarregarCardapio();
+
+  if (db) {
+    try {
+      const batch = db.batch();
+      batch.delete(db.collection('cardapio').doc(id));
+      batch.set(db.collection('historico').doc(), {
+        tipo: 'produto-excluir',
+        descricao: `Produto ${item.nome} excluído`,
+        desfeito: false,
+        dados: { item: { ...item } },
+        criadoEm: carimboServidor()
+      });
+      await batch.commit();
+    } catch (erro) {
+      console.error('Erro ao excluir o produto no banco:', erro);
+      mostrarMensagem('Produto excluído neste navegador, mas não foi removido do banco.');
+    }
+  }
+
+  if (editandoId === id) resetarFormItem();
   renderizarTudo();
   mostrarMensagem(`${item.nome} foi excluído.`);
 }
 
-// ---------- Renderização geral ----------
+function restaurarCardapioOriginal() {
+  if (!confirm('Restaurar o cardápio para os itens originais? As contas e os pedidos NÃO serão apagados.')) return;
 
+  const anteriores = cardapio.map((item) => ({ ...item }));
+  cardapio = CARDAPIO_PADRAO.map(normalizarCardapioItem);
+  salvarCardapio();
+  resetarFormItem();
+  renderizarTudo();
+  mostrarMensagem('Cardápio original restaurado.');
+
+  if (db) {
+    const batch = db.batch();
+    db.collection('cardapio').get().then((snapshot) => {
+      snapshot.docs.forEach((doc) => batch.delete(doc.ref));
+      CARDAPIO_PADRAO.forEach((item) => {
+        batch.set(db.collection('cardapio').doc(item.id), {
+          ...item,
+          atualizadoEm: carimboServidor()
+        });
+      });
+      batch.set(db.collection('historico').doc(), {
+        tipo: 'cardapio-restaurar',
+        descricao: 'Cardápio original restaurado',
+        desfeito: false,
+        dados: { anterior: anteriores },
+        criadoEm: carimboServidor()
+      });
+      return batch.commit();
+    }).catch((erro) => {
+      console.error('Erro ao restaurar o cardápio no banco:', erro);
+    });
+  }
+}
+
+function csvCampo(valor) {
+  return `"${String(valor ?? '').replace(/"/g, '""')}"`;
+}
+
+function exportarCSV() {
+  const linhas = [['Conta', 'Status', 'Itens', 'Total (R$)', 'Em aberto (R$)', 'Atualizada em']];
+  const todas = [...contas].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+  todas.forEach((conta) => {
+    linhas.push([
+      conta.nome,
+      rotuloStatus(statusConta(conta)).replace(/[^\wÀ-ÿ ]/g, '').trim(),
+      resumoItens(conta),
+      totalConta(conta).toFixed(2).replace('.', ','),
+      totalAbertoConta(conta).toFixed(2).replace('.', ','),
+      new Intl.DateTimeFormat('pt-BR', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      }).format(new Date(conta.atualizadoEm || Date.now()))
+    ]);
+  });
+
+  const totalGeral = todas.reduce((soma, conta) => soma + totalConta(conta), 0);
+  const abertoGeral = todas.reduce((soma, conta) => soma + totalAbertoConta(conta), 0);
+  linhas.push([]);
+  linhas.push(['TOTAL GERAL', '', '', totalGeral.toFixed(2).replace('.', ','), abertoGeral.toFixed(2).replace('.', ','), '']);
+
+  const csv = '\ufeff' + linhas.map((linha) => linha.map(csvCampo).join(';')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  const data = new Date().toISOString().slice(0, 10);
+  link.href = url;
+  link.download = `contas-cantina-${data}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  mostrarMensagem('CSV exportado com as contas atuais.');
+}
+
+async function importarContasDoNavegador() {
+  if (!db) {
+    mostrarMensagem('Configure o Firebase antes de importar as contas para o banco.');
+    return;
+  }
+
+  const locais = ler(CHAVES.contas, null);
+  if (!Array.isArray(locais) || !locais.length) {
+    mostrarMensagem('Nenhuma conta antiga encontrada neste navegador.');
+    return;
+  }
+
+  const contasLocais = locais.map((conta, indice) =>
+    normalizarConta(conta, conta.id || idConta(conta.nome) || `conta-${indice}`));
+  const totalLocal = contasLocais.reduce((soma, conta) => soma + totalConta(conta), 0);
+  const resumo = contasLocais.map((conta) => {
+    const situacao = statusConta(conta);
+    const rotulo = situacao === 'pago' ? 'paga' : situacao === 'parcial' ? 'parcial' : 'em aberto';
+    return `• ${conta.nome} — ${dinheiro(totalConta(conta))} (${rotulo})`;
+  }).join('\n');
+
+  const confirmar = confirm(
+    `Este navegador tem ${contasLocais.length} conta(s), total ${dinheiro(totalLocal)}:\n\n`
+    + `${resumo}\n\n`
+    + 'Importar estas contas para o banco? Isso substitui as contas e os itens que estão lá '
+    + 'pelos dados salvos aqui, incluindo os produtos e os pagamentos antigos. '
+    + 'Pedidos feitos depois da migração podem ser perdidos.'
+  );
+  if (!confirmar) return;
+
+  const [snapContas, snapLancamentos] = await Promise.all([
+    db.collection('contas').get(),
+    db.collection('lancamentos').get()
+  ]);
+
+  const operacoes = [];
+  snapContas.docs.forEach((doc) => operacoes.push({ tipo: 'delete', ref: doc.ref }));
+  snapLancamentos.docs.forEach((doc) => operacoes.push({ tipo: 'delete', ref: doc.ref }));
+
+  contasLocais.forEach((conta) => {
+    operacoes.push({
+      tipo: 'set',
+      ref: db.collection('contas').doc(conta.id),
+      dados: {
+        nome: conta.nome,
+        nomeNormalizado: conta.id,
+        migradoDe: 'navegador',
+        criadoEm: carimboServidor(),
+        atualizadoEm: carimboServidor()
+      }
+    });
+
+    conta.itens.forEach((item, indice) => {
+      operacoes.push({
+        tipo: 'set',
+        ref: db.collection('lancamentos').doc(`importado-${conta.id}-${indice}`),
+        dados: {
+          contaId: conta.id,
+          contaNome: conta.nome,
+          nome: item.nome,
+          quantidade: Number(item.quantidade) || 1,
+          preco: Number(item.preco) || 0,
+          pago: item.pago === true,
+          criadoEm: carimboServidor(),
+          atualizadoEm: carimboServidor()
+        }
+      });
+    });
+  });
+
+  for (let inicio = 0; inicio < operacoes.length; inicio += 450) {
+    const lote = db.batch();
+    operacoes.slice(inicio, inicio + 450).forEach((operacao) => {
+      if (operacao.tipo === 'delete') lote.delete(operacao.ref);
+      else lote.set(operacao.ref, operacao.dados);
+    });
+    await lote.commit();
+  }
+
+  await db.collection('historico').add({
+    tipo: 'importacao-navegador',
+    descricao: `Contas antigas deste navegador importadas (${contasLocais.length} contas • ${dinheiro(totalLocal)})`,
+    semDesfazer: true,
+    criadoEm: carimboServidor()
+  });
+
+  contas = contasLocais;
+  salvarContas();
+  renderizarTudo();
+  mostrarMensagem(`${contasLocais.length} contas importadas com os produtos e pagamentos antigos.`);
+}
+
+// ---------- Renderização geral ----------
 function renderizarTudo() {
   renderizarFiltros();
   renderizarCardapio();
@@ -756,19 +1865,19 @@ function renderizarTudo() {
   renderizarContas();
   renderizarNomes();
   renderizarListaAdmin();
+  renderizarHistorico();
 }
 
 // ---------- Eventos ----------
-
-document.addEventListener('click', (evento) => {
+document.addEventListener('click', async (evento) => {
   const botao = evento.target.closest('[data-acao]');
   if (!botao || botao.tagName === 'INPUT') return;
 
   const acao = botao.dataset.acao;
   const id = botao.dataset.id;
-  const idConta = botao.dataset.conta;
-  const indice = Number(botao.dataset.index);
-  const conta = contas.find((item) => item.id === idConta);
+  const idContaAtual = botao.dataset.conta;
+  const idItem = botao.dataset.item;
+  const conta = contas.find((item) => item.id === idContaAtual);
 
   if (acao === 'filtrar') {
     filtroAtual = botao.dataset.categoria;
@@ -806,32 +1915,42 @@ document.addEventListener('click', (evento) => {
   }
 
   if (acao === 'pagar-tudo' && conta) {
-    conta.itens.forEach((item) => { item.pago = true; });
-    salvarContas();
-    renderizarContas();
-    mostrarMensagem(`Conta de ${conta.nome} marcada como paga.`);
+    try {
+      await marcarContaPago(conta.id, true);
+      mostrarMensagem(`Conta de ${conta.nome} marcada como paga.`);
+    } catch (erro) {
+      console.error(erro);
+      mostrarMensagem('Não foi possível marcar a conta como paga.');
+    }
   }
 
   if (acao === 'despagar-tudo' && conta) {
-    conta.itens.forEach((item) => { item.pago = false; });
-    salvarContas();
-    renderizarContas();
-    mostrarMensagem(`Pagamento da conta de ${conta.nome} desmarcado.`);
+    try {
+      await marcarContaPago(conta.id, false);
+      mostrarMensagem(`Pagamento da conta de ${conta.nome} desmarcado.`);
+    } catch (erro) {
+      console.error(erro);
+      mostrarMensagem('Não foi possível desmarcar o pagamento.');
+    }
   }
 
-  if (acao === 'remover-item-conta' && conta && conta.itens[indice]) {
-    const removido = conta.itens.splice(indice, 1)[0];
-    salvarContas();
-    renderizarContas();
-    mostrarMensagem(`${removido.nome} removido da conta de ${conta.nome}.`);
+  if (acao === 'remover-item-conta' && conta && idItem) {
+    try {
+      await removerLancamento(conta.id, idItem);
+    } catch (erro) {
+      console.error(erro);
+      mostrarMensagem('Não foi possível remover o item.');
+    }
   }
 
   if (acao === 'excluir-conta' && conta) {
     if (!confirm(`Excluir a conta de ${conta.nome}?`)) return;
-    contas = contas.filter((item) => item.id !== conta.id);
-    salvarContas();
-    renderizarTudo();
-    mostrarMensagem(`Conta de ${conta.nome} excluída.`);
+    try {
+      await excluirConta(conta.id);
+    } catch (erro) {
+      console.error(erro);
+      mostrarMensagem('Não foi possível excluir a conta.');
+    }
   }
 
   if (acao === 'add-item-conta' && conta) {
@@ -844,40 +1963,50 @@ document.addEventListener('click', (evento) => {
       return;
     }
 
-    const precoUnitario = precoUnitarioItem(produto, quantidade);
-    const existing = conta.itens.find((item) => item.nome === produto.nome && Number(item.preco) === precoUnitario);
-    if (existing) {
-      existing.quantidade += quantidade;
-      existing.pago = false;
-    } else {
-      conta.itens.push({
-        nome: produto.nome,
-        quantidade,
-        preco: precoUnitario,
-        pago: false
-      });
+    try {
+      const pedido = await adicionarItemConta(conta.id, produto.id, quantidade);
+      if (pedido) {
+        renderizarTudo();
+        destacarConta(pedido.conta,
+          `${produto.nome} adicionado à conta de ${pedido.conta.nome} • total ${dinheiro(totalConta(pedido.conta))}.`);
+      }
+    } catch (erro) {
+      console.error(erro);
+      mostrarMensagem('Não foi possível adicionar o item à conta.');
     }
+  }
 
-    conta.atualizadoEm = Date.now();
-    salvarContas();
-    destacarConta(conta, `${produto.nome} adicionado à conta de ${conta.nome} • total ${dinheiro(totalConta(conta))}.`);
+  if (acao === 'desfazer' && id) {
+    try {
+      await desfazerEvento(id);
+    } catch (erro) {
+      console.error(erro);
+      mostrarMensagem('Não foi possível desfazer a alteração.');
+    }
   }
 
   if (acao === 'editar-item') prepararEdicao(id);
-  if (acao === 'excluir-item') excluirItem(id);
+  if (acao === 'excluir-item') {
+    try {
+      await excluirItem(id);
+    } catch (erro) {
+      console.error(erro);
+      mostrarMensagem('Não foi possível excluir o produto.');
+    }
+  }
 });
 
-document.addEventListener('change', (evento) => {
+document.addEventListener('change', async (evento) => {
   const check = evento.target.closest('[data-acao="toggle-pago"]');
   if (!check) return;
 
-  const conta = contas.find((item) => item.id === check.dataset.conta);
-  const item = conta?.itens[Number(check.dataset.index)];
-  if (!item) return;
-
-  item.pago = check.checked;
-  salvarContas();
-  renderizarContas();
+  try {
+    await marcarLancamentoPago(check.dataset.conta, check.dataset.item, check.checked);
+  } catch (erro) {
+    console.error(erro);
+    mostrarMensagem('Não foi possível alterar o pagamento.');
+    check.checked = !check.checked;
+  }
 });
 
 el.botaoTema.addEventListener('click', () => {
@@ -897,41 +2026,42 @@ el.formPedido.addEventListener('submit', finalizarPedido);
 el.formItem.addEventListener('submit', salvarItemAdmin);
 el.btnCancelarEdicao.addEventListener('click', resetarFormItem);
 
-el.btnLimpar.addEventListener('click', () => {
-  if (!confirm('Restaurar produtos e contas originais? Carrinho, alterações e contas criadas serão apagados.')) return;
-
-  Object.values(CHAVES).forEach((chave) => localStorage.removeItem(chave));
-  cardapioCustom = [];
-  cardapioEditados = {};
-  cardapioExcluidos = [];
-  cardapioEstoque = {};
-  contas = contasIniciais();
-  carrinho = {};
-  tema = 'claro';
-  filtroAtual = 'Todos';
-  filtroContas = 'todas';
-
-  salvar(CHAVES.contas, contas);
-  el.formPedido.reset();
-  resetarFormItem();
-  recarregarCardapio();
-  aplicarTema();
-  renderizarTudo();
-  mostrarMensagem('Dados originais restaurados.');
+if (el.btnExportar) el.btnExportar.addEventListener('click', exportarCSV);
+if (el.btnImportar) el.btnImportar.addEventListener('click', () => {
+  importarContasDoNavegador().catch((erro) => {
+    console.error('Erro ao importar as contas do navegador:', erro);
+    mostrarMensagem('Não foi possível importar as contas deste navegador.');
+  });
 });
+if (el.btnLimpar) el.btnLimpar.addEventListener('click', restaurarCardapioOriginal);
 
-// Mantém as contas atualizadas se o pedido for registrado em outra aba.
+// Mantém o modo local atualizado entre abas do mesmo navegador.
 window.addEventListener('storage', (evento) => {
-  if (evento.key !== CHAVES.contas) return;
-  const novasContas = ler(CHAVES.contas, contas);
-  if (!Array.isArray(novasContas)) return;
+  if (db) return;
 
-  contas = novasContas;
-  renderizarContas();
-  renderizarNomes();
-  mostrarMensagem('Contas atualizadas.');
+  if (evento.key === CHAVES.contas) {
+    const novasContas = ler(CHAVES.contas, contas);
+    if (!Array.isArray(novasContas)) return;
+    contas = novasContas.map((conta) => normalizarConta(conta, conta.id || idConta(conta.nome)));
+    renderizarContas();
+    renderizarNomes();
+    mostrarMensagem('Contas atualizadas.');
+  }
+
+  if (evento.key === CHAVES.cardapio) {
+    const novoCardapio = ler(CHAVES.cardapio, cardapio);
+    if (!Array.isArray(novoCardapio)) return;
+    aplicarCardapio(novoCardapio);
+    renderizarTudo();
+  }
 });
 
 // ---------- Início ----------
 aplicarTema();
 renderizarTudo();
+atualizarStatusSync();
+iniciarFirebase();
+
+
+
+

@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Painel aberto: qualquer pessoa com o link pode ler e editar os dados da
+// cantina. As regras valem só para as coleções da cantina.
+//
+// Este projeto também guarda a coleção "alunos" da atividade de Banco de
+// Dados. Ela continua bloqueada (regra padrão de negação do Firestore) e só
+// é acessada pelo Admin SDK com a chave de serviço.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /contas/{contaId} {
+      allow read, write: if true;
+    }
+
+    match /lancamentos/{lancamentoId} {
+      allow read, write: if true;
+    }
+
+    match /cardapio/{produtoId} {
+      allow read, write: if true;
+    }
+
+    match /historico/{historicoId} {
+      allow read, write: if true;
+    }
+
+    match /config/{documento} {
+      allow read, write: if true;
+    }
+  }
+}

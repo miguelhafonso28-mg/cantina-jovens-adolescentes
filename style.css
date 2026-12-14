@@ -203,7 +203,78 @@ body.tema-escuro .item-estoque.esgotado { color: #fca5a5; }
 }
 .botao-primario:hover:not(:disabled) { background: var(--cor-principal-escuro); }
 .botao-primario:disabled { opacity: 0.5; cursor: not-allowed; }
+.botao-secundario {
+  border: 1px solid var(--borda);
+  background: var(--cartao);
+  color: var(--acento-texto);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.botao-secundario:hover { border-color: var(--cor-principal); }
 .botao-pequeno { padding: 8px 12px; font-size: 0.9rem; border-radius: 10px; }
+
+/* ---------- Aviso de sincronização ---------- */
+.status-sync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--cartao);
+  color: var(--texto-secundario);
+  box-shadow: var(--sombra);
+  font-size: 0.92rem;
+}
+.status-sync::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--muted);
+  flex: none;
+}
+.status-sync strong { color: var(--texto); }
+.status-sync[data-estado="online"] { border-color: #93c5fd; }
+.status-sync[data-estado="online"]::before { background: var(--cor-principal); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14); }
+.status-sync[data-estado="conectando"]::before { background: #f59e0b; animation: pulsar-sync 1s ease-in-out infinite; }
+.status-sync[data-estado="offline"] { border-color: #fca5a5; }
+.status-sync[data-estado="offline"]::before { background: #dc2626; }
+.status-sync[data-estado="local"]::before { background: #64748b; }
+@keyframes pulsar-sync { 50% { opacity: 0.35; } }
+
+.admin-acoes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 4px 0 16px; }
+
+/* ---------- Histórico de alterações ---------- */
+.lista-historico { display: grid; gap: 10px; padding-bottom: 10px; }
+.historico-evento {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--cartao);
+}
+.historico-evento small { display: block; margin-top: 3px; color: var(--texto-secundario); }
+.historico-evento.evento-desfeito { opacity: 0.65; }
+.tag-desfeito {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+  border: 1px dashed var(--borda);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.botao-desfazer { padding: 7px 12px; font-size: 0.82rem; white-space: nowrap; }
+@media (max-width: 560px) {
+  .historico-evento { flex-direction: column; align-items: flex-start; }
+}
 
 .botao-texto { border: 0; background: none; color: #b91c1c; font-weight: 600; padding: 6px; }
 .vazio {
@@ -254,6 +325,18 @@ body.tema-escuro .item-aberto .valor-item { color: #fcd34d; }
 .form-add-conta .campo select, .form-add-conta .campo input { padding: 8px 10px; }
 .form-add-conta .botao-primario { padding: 9px 12px; }
 .pago-check { accent-color: var(--cor-principal); width: 17px; height: 17px; cursor: pointer; }
+
+/* ---------- Formulário/tabela de contas ---------- */
+.formulario-contas { margin-top: 18px; background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 8px 20px; }
+.formulario-contas summary { cursor: pointer; padding: 12px 0; font-weight: 800; color: var(--acento-texto); }
+.formulario-contas-conteudo { padding: 0 0 16px; }
+.tabela-wrap { overflow-x: auto; margin-top: 12px; }
+.tabela-contas { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.92rem; }
+.tabela-contas th, .tabela-contas td { padding: 10px 12px; border-bottom: 1px solid var(--borda); text-align: left; vertical-align: top; }
+.tabela-contas th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.tabela-contas td small { display: block; color: var(--muted); margin-top: 4px; font-size: 0.8rem; }
+.tabela-contas .conta-status { display: inline-block; }
+.vazio-tabela { text-align: center; color: var(--muted); padding: 18px; }
 
 /* ---------- Gerenciamento do cardápio ---------- */
 .admin { background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio); padding: 8px 20px; }
