@@ -15,31 +15,36 @@ Site da cantina com cardápio, carrinho e contas das pessoas — **sem login e s
 - Tabela **“Formulário de contas registradas”** com todas as contas.
 - Exportação das contas para CSV.
 
-## Contas antigas (migração)
+## Contas cadastradas
 
-As 16 contas atuais foram cadastradas com **os produtos que cada pessoa pegou**, conforme a planilha antiga:
+O banco está preenchido com as **21 contas e os 83 lançamentos** da planilha atual, com o histórico detalhado do que cada pessoa pegou, quantidade, preço e situação de pagamento:
 
-| Conta | Total |
-| --- | ---: |
-| Audrey | R$ 25,50 |
-| Dilva | R$ 11,25 |
-| Filha do Mauro | R$ 35,00 |
-| jejeco | R$ 5,00 |
-| Marcelo | R$ 66,00 |
-| Pastor | R$ 44,00 |
-| Paulinho | R$ 30,00 |
-| Priscila | R$ 6,00 |
-| seu Luiz | R$ 8,00 |
-| Silvane | R$ 144,50 |
-| tia Marília | R$ 12,00 |
-| Tia Sueli | R$ 36,00 |
-| Tia Zéila | R$ 5,00 |
-| Tio Altair | R$ 20,00 |
-| Tio Anderson | R$ 44,00 |
-| Tio Phe | R$ 137,50 |
-| **Total geral** | **R$ 629,75** |
+| Conta | Status | Total | Em aberto |
+| --- | --- | ---: | ---: |
+| Audrey | Em aberto | R$ 47,00 | R$ 47,00 |
+| Dalton | Pago | R$ 3,00 | R$ 0,00 |
+| Dilva | Pago | R$ 11,25 | R$ 0,00 |
+| Filha do Mauro | Pago | R$ 35,00 | R$ 0,00 |
+| Jejeco | Pago | R$ 15,00 | R$ 0,00 |
+| Juan | Pago | R$ 9,00 | R$ 0,00 |
+| Marcelo | Pago | R$ 97,00 | R$ 0,00 |
+| Mychele | Pago | R$ 20,00 | R$ 0,00 |
+| Pastor | Pago | R$ 55,00 | R$ 0,00 |
+| Paulinho | Pago | R$ 55,00 | R$ 0,00 |
+| Priscila | Parcial | R$ 11,00 | R$ 5,00 |
+| Seu Luiz | Em aberto | R$ 8,00 | R$ 8,00 |
+| Silvane | Em aberto | R$ 154,50 | R$ 154,50 |
+| tia Marilia | Pago | R$ 20,00 | R$ 0,00 |
+| tia Solange | Pago | R$ 28,00 | R$ 0,00 |
+| Tia Sueli | Pago | R$ 72,00 | R$ 0,00 |
+| Tia Zéila | Parcial | R$ 14,00 | R$ 9,00 |
+| Tio Altair | Em aberto | R$ 31,00 | R$ 31,00 |
+| Tio Anderson | Pago | R$ 44,00 | R$ 0,00 |
+| Tio Phe | Parcial | R$ 140,50 | R$ 3,00 |
+| Vó Marli | Pago | R$ 42,00 | R$ 0,00 |
+| **Total geral (21 contas, 14 pagas)** | | **R$ 912,25** | **R$ 257,50** |
 
-O banco já está preenchido com as **16 contas e os 40 itens da planilha**, somando R$ 629,75. Para trazer também os pagamentos antigos que estão salvos no navegador, abra o site no mesmo navegador onde as contas eram usadas e clique em **Administração → 📥 Importar contas antigas deste navegador**. O site mostra um resumo de cada conta (paga, parcial ou em aberto) antes de substituir os dados do banco.
+Para trazer os pagamentos antigos salvos em um navegador, abra o site nesse navegador e clique em **Administração → 📥 Importar contas antigas deste navegador**. O site mostra um resumo de cada conta e do total no banco antes de substituir os dados, sem apagar contas que só existem na nuvem.
 
 ## Tempo real com Firebase (Firestore)
 
@@ -77,4 +82,5 @@ A aba **Contas** passa a mostrar nome, status, itens, total, valor em aberto e a
 | `firebase-config.js` | Configuração pública do Firebase |
 | `firestore.rules` | Regras abertas do Firestore |
 | `apps-script/atualizar-planilha.gs` | Atualização automática da planilha |
-| `planilha-contas.csv` | Cópia do histórico detalhado das 16 contas |
+| `planilha-contas-nova.csv` | Resumo das 21 contas com status, total e em aberto |
+| `planilha-contas-nova-detalhada.csv` | Histórico detalhado dos 83 produtos por conta |
