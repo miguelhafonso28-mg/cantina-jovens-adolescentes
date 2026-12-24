@@ -17,38 +17,32 @@ Site da cantina com cardápio, carrinho e contas das pessoas — **sem login e s
 
 ## Contas cadastradas
 
-O banco está preenchido com as **27 contas e os 114 lançamentos** da planilha atual, com o histórico detalhado do que cada pessoa pegou, quantidade, preço e situação de pagamento:
+O banco está preenchido com as **21 contas e os 83 lançamentos** da planilha atual, com o histórico detalhado do que cada pessoa pegou, quantidade, preço e situação de pagamento:
 
 | Conta | Status | Total | Em aberto |
 | --- | --- | ---: | ---: |
-| Ana Paula | Em aberto | R$ 10,00 | R$ 10,00 |
-| Audrey | Em aberto | R$ 67,00 | R$ 67,00 |
+| Audrey | Em aberto | R$ 47,00 | R$ 47,00 |
 | Dalton | Pago | R$ 3,00 | R$ 0,00 |
 | Dilva | Pago | R$ 11,25 | R$ 0,00 |
-| Ednilson | Em aberto | R$ 1,50 | R$ 1,50 |
-| Elvin | Em aberto | R$ 4,00 | R$ 4,00 |
 | Filha do Mauro | Pago | R$ 35,00 | R$ 0,00 |
 | Jejeco | Pago | R$ 15,00 | R$ 0,00 |
 | Juan | Pago | R$ 9,00 | R$ 0,00 |
-| Luigi | Em aberto | R$ 8,00 | R$ 8,00 |
-| Marcelo | Parcial | R$ 129,50 | R$ 32,50 |
+| Marcelo | Pago | R$ 97,00 | R$ 0,00 |
 | Mychele | Pago | R$ 20,00 | R$ 0,00 |
-| Pastor | Parcial | R$ 59,00 | R$ 4,00 |
-| Paulinho | Parcial | R$ 62,00 | R$ 7,00 |
-| Phayga | Em aberto | R$ 4,00 | R$ 4,00 |
-| Priscila | Parcial | R$ 21,00 | R$ 10,00 |
-| Seu Luiz | Pago | R$ 15,00 | R$ 0,00 |
+| Pastor | Pago | R$ 55,00 | R$ 0,00 |
+| Paulinho | Pago | R$ 55,00 | R$ 0,00 |
+| Priscila | Parcial | R$ 11,00 | R$ 5,00 |
+| Seu Luiz | Em aberto | R$ 8,00 | R$ 8,00 |
 | Silvane | Em aberto | R$ 154,50 | R$ 154,50 |
 | tia Marilia | Pago | R$ 20,00 | R$ 0,00 |
 | tia Solange | Pago | R$ 28,00 | R$ 0,00 |
-| Tia Sueli | Parcial | R$ 77,00 | R$ 5,00 |
-| Tia Zéila | Parcial | R$ 18,00 | R$ 13,00 |
-| Tio Altair | Em aberto | R$ 50,00 | R$ 50,00 |
+| Tia Sueli | Pago | R$ 72,00 | R$ 0,00 |
+| Tia Zéila | Parcial | R$ 14,00 | R$ 9,00 |
+| Tio Altair | Em aberto | R$ 31,00 | R$ 31,00 |
 | Tio Anderson | Pago | R$ 44,00 | R$ 0,00 |
 | Tio Phe | Parcial | R$ 140,50 | R$ 3,00 |
-| Vó Marli | Parcial | R$ 47,00 | R$ 5,00 |
-| Yuri | Em aberto | R$ 11,00 | R$ 11,00 |
-| **TOTAL GERAL (27 contas, 10 pagas)** | | **R$ 1064,25** | **R$ 389,50** |
+| Vó Marli | Pago | R$ 42,00 | R$ 0,00 |
+| **Total geral (21 contas, 14 pagas)** | | **R$ 912,25** | **R$ 257,50** |
 
 Para trazer os pagamentos antigos salvos em um navegador, abra o site nesse navegador e clique em **Administração → 📥 Importar contas antigas deste navegador**. O site mostra um resumo de cada conta e do total no banco antes de substituir os dados, sem apagar contas que só existem na nuvem.
 
@@ -88,5 +82,5 @@ A aba **Contas** passa a mostrar nome, status, itens, total, valor em aberto e a
 | `firebase-config.js` | Configuração pública do Firebase |
 | `firestore.rules` | Regras abertas do Firestore |
 | `apps-script/atualizar-planilha.gs` | Atualização automática da planilha |
-| `planilha-contas-nova.csv` | Resumo das 27 contas com status, total e em aberto |
-| `planilha-contas-nova-detalhada.csv` | Histórico detalhado dos 114 produtos por conta |
+| `planilha-contas-nova.csv` | Resumo das 21 contas com status, total e em aberto |
+| `planilha-contas-nova-detalhada.csv` | Histórico detalhado dos 83 produtos por conta |
