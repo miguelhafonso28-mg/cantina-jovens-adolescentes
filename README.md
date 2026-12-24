@@ -4,6 +4,8 @@ Site da cantina com cardápio, carrinho e contas das pessoas — **sem login e s
 
 🌐 **Site:** https://miguelhafonso28-mg.github.io/cantina-jovens-adolescentes/
 
+📌 **Link salvo para não perder:** o endereço acima também está em `LINK-DO-SITE.md`. Os dados atuais estão salvos no Firestore e têm cópia de segurança em `backup-dados-cantina.json` e nas duas planilhas CSV deste repositório.
+
 ## O que o site faz
 
 - Cardápio com preços, estoque e promoção **leve 2 sorvetes de frutas por R$ 5,00**.
@@ -17,32 +19,36 @@ Site da cantina com cardápio, carrinho e contas das pessoas — **sem login e s
 
 ## Contas cadastradas
 
-O banco está preenchido com as **21 contas e os 83 lançamentos** da planilha atual, com o histórico detalhado do que cada pessoa pegou, quantidade, preço e situação de pagamento:
+O banco está preenchido com as **25 contas e os 123 lançamentos** da planilha atual, com o histórico detalhado do que cada pessoa pegou, quantidade, preço e situação de pagamento:
 
 | Conta | Status | Total | Em aberto |
 | --- | --- | ---: | ---: |
-| Audrey | Em aberto | R$ 47,00 | R$ 47,00 |
+| Audrey | Em aberto | R$ 57,00 | R$ 57,00 |
 | Dalton | Pago | R$ 3,00 | R$ 0,00 |
 | Dilva | Pago | R$ 11,25 | R$ 0,00 |
-| Filha do Mauro | Pago | R$ 35,00 | R$ 0,00 |
+| Elvin | Pago | R$ 4,00 | R$ 0,00 |
+| Filha do Mauro | Pago | R$ 47,00 | R$ 0,00 |
 | Jejeco | Pago | R$ 15,00 | R$ 0,00 |
 | Juan | Pago | R$ 9,00 | R$ 0,00 |
-| Marcelo | Pago | R$ 97,00 | R$ 0,00 |
+| Luigi | Pago | R$ 13,00 | R$ 0,00 |
+| Marcelo | Parcial | R$ 137,50 | R$ 16,00 |
 | Mychele | Pago | R$ 20,00 | R$ 0,00 |
-| Pastor | Pago | R$ 55,00 | R$ 0,00 |
-| Paulinho | Pago | R$ 55,00 | R$ 0,00 |
-| Priscila | Parcial | R$ 11,00 | R$ 5,00 |
-| Seu Luiz | Em aberto | R$ 8,00 | R$ 8,00 |
-| Silvane | Em aberto | R$ 154,50 | R$ 154,50 |
+| Pastor | Pago | R$ 64,00 | R$ 0,00 |
+| Paulinho | Pago | R$ 63,00 | R$ 0,00 |
+| Phayga | Pago | R$ 4,00 | R$ 0,00 |
+| Priscila | Parcial | R$ 21,00 | R$ 10,00 |
+| Seu Luiz | Pago | R$ 15,00 | R$ 0,00 |
+| Silvane | Em aberto | R$ 54,50 | R$ 54,50 |
 | tia Marilia | Pago | R$ 20,00 | R$ 0,00 |
 | tia Solange | Pago | R$ 28,00 | R$ 0,00 |
-| Tia Sueli | Pago | R$ 72,00 | R$ 0,00 |
-| Tia Zéila | Parcial | R$ 14,00 | R$ 9,00 |
-| Tio Altair | Em aberto | R$ 31,00 | R$ 31,00 |
+| Tia Sueli | Pago | R$ 88,50 | R$ 0,00 |
+| Tia Zéila | Parcial | R$ 18,00 | R$ 13,00 |
+| Tio Altair | Em aberto | R$ 56,00 | R$ 56,00 |
 | Tio Anderson | Pago | R$ 44,00 | R$ 0,00 |
-| Tio Phe | Parcial | R$ 140,50 | R$ 3,00 |
-| Vó Marli | Pago | R$ 42,00 | R$ 0,00 |
-| **Total geral (21 contas, 14 pagas)** | | **R$ 912,25** | **R$ 257,50** |
+| Tio Phe | Parcial | R$ 55,50 | R$ 8,00 |
+| Vó Marli | Parcial | R$ 58,00 | R$ 16,00 |
+| Yuri | Pago | R$ 19,00 | R$ 0,00 |
+| **TOTAL GERAL (25 contas, 17 pagas)** | | **R$ 925,25** | **R$ 230,50** |
 
 Para trazer os pagamentos antigos salvos em um navegador, abra o site nesse navegador e clique em **Administração → 📥 Importar contas antigas deste navegador**. O site mostra um resumo de cada conta e do total no banco antes de substituir os dados, sem apagar contas que só existem na nuvem.
 
@@ -82,5 +88,13 @@ A aba **Contas** passa a mostrar nome, status, itens, total, valor em aberto e a
 | `firebase-config.js` | Configuração pública do Firebase |
 | `firestore.rules` | Regras abertas do Firestore |
 | `apps-script/atualizar-planilha.gs` | Atualização automática da planilha |
-| `planilha-contas-nova.csv` | Resumo das 21 contas com status, total e em aberto |
-| `planilha-contas-nova-detalhada.csv` | Histórico detalhado dos 83 produtos por conta |
+| `planilha-contas-nova.csv` | Resumo das 25 contas com status, total e em aberto |
+| `planilha-contas-nova-detalhada.csv` | Histórico detalhado dos 123 produtos por conta |
+| `backup-dados-cantina.json` | Cópia completa (contas, lançamentos, cardápio, histórico e config) |
+| `LINK-DO-SITE.md` | Link do site e instruções de recuperação |
+
+## Backup e recuperação dos dados
+
+Para não perder as contas, existe uma cópia completa em `backup-dados-cantina.json` (todas as coleções da cantina) e as planilhas `planilha-contas-nova.csv` e `planilha-contas-nova-detalhada.csv`, todas versionadas neste repositório.
+
+O link do site é **https://miguelhafonso28-mg.github.io/cantina-jovens-adolescentes/** e os dados ficam no Firestore do projeto `crud-alunos-nosql`. Para restaurar uma cópia antiga, basta carregar os documentos salvos no JSON de volta nas coleções `contas`, `lancamentos`, `cardapio`, `historico` e `config` (não mexer em `alunos`).

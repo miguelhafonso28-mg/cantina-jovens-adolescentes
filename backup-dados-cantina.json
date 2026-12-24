@@ -1,0 +1,3527 @@
+﻿{
+  "link": "https://miguelhafonso28-mg.github.io/cantina-jovens-adolescentes/",
+  "projetoFirebase": "crud-alunos-nosql",
+  "exportadoEm": "2026-12-24T18:01:56.833Z",
+  "colecoes": {
+    "contas": [
+      {
+        "id": "altair",
+        "dados": {
+          "nome": "Tio Altair",
+          "nomeNormalizado": "altair",
+          "status": "Em aberto",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 31,
+          "total": 31,
+          "atualizadoEm": "2026-12-24T17:30:06.068Z"
+        }
+      },
+      {
+        "id": "anderson",
+        "dados": {
+          "nome": "Tio Anderson",
+          "nomeNormalizado": "anderson",
+          "status": "Pago",
+          "total": 44,
+          "totalAberto": 0,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T16:19:18.771Z"
+        }
+      },
+      {
+        "id": "audrey",
+        "dados": {
+          "nome": "Audrey",
+          "nomeNormalizado": "audrey",
+          "status": "Em aberto",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 47,
+          "total": 47,
+          "atualizadoEm": "2026-12-24T17:33:34.526Z"
+        }
+      },
+      {
+        "id": "dalton",
+        "dados": {
+          "nome": "Dalton",
+          "nomeNormalizado": "dalton",
+          "status": "Pago",
+          "total": 3,
+          "totalAberto": 0,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T16:19:18.771Z"
+        }
+      },
+      {
+        "id": "dilva",
+        "dados": {
+          "nome": "Dilva",
+          "nomeNormalizado": "dilva",
+          "status": "Pago",
+          "total": 11.25,
+          "totalAberto": 0,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T16:19:18.771Z"
+        }
+      },
+      {
+        "id": "elvin",
+        "dados": {
+          "nomeNormalizado": "elvin",
+          "atualizadoEm": "2026-12-24T17:36:00.780Z",
+          "criadoEm": "2026-12-24T17:36:00.780Z",
+          "migradoDe": "pedido",
+          "nome": "Elvin"
+        }
+      },
+      {
+        "id": "filha-do-mauro",
+        "dados": {
+          "nome": "Filha do Mauro",
+          "nomeNormalizado": "filha-do-mauro",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T16:15:21.024Z",
+          "totalAberto": 0,
+          "total": 35,
+          "status": "Pago",
+          "atualizadoEm": "2026-12-24T17:41:54.963Z"
+        }
+      },
+      {
+        "id": "jejeco",
+        "dados": {
+          "nome": "Jejeco",
+          "nomeNormalizado": "jejeco",
+          "status": "Pago",
+          "total": 15,
+          "totalAberto": 0,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T16:19:18.771Z"
+        }
+      },
+      {
+        "id": "juan",
+        "dados": {
+          "nome": "Juan",
+          "nomeNormalizado": "juan",
+          "status": "Pago",
+          "total": 9,
+          "totalAberto": 0,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T16:19:18.771Z"
+        }
+      },
+      {
+        "id": "luigi",
+        "dados": {
+          "nomeNormalizado": "luigi",
+          "criadoEm": "2026-12-24T17:30:45.190Z",
+          "migradoDe": "pedido",
+          "nome": "Luigi",
+          "atualizadoEm": "2026-12-24T17:31:49.496Z"
+        }
+      },
+      {
+        "id": "marcelo",
+        "dados": {
+          "nome": "Marcelo",
+          "nomeNormalizado": "marcelo",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 0,
+          "total": 97,
+          "status": "Pago",
+          "atualizadoEm": "2026-12-24T17:09:29.822Z"
+        }
+      },
+      {
+        "id": "marilia",
+        "dados": {
+          "nome": "tia Marilia",
+          "nomeNormalizado": "marilia",
+          "status": "Pago",
+          "total": 20,
+          "totalAberto": 0,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T16:19:18.771Z"
+        }
+      },
+      {
+        "id": "mychele",
+        "dados": {
+          "nome": "Mychele",
+          "nomeNormalizado": "mychele",
+          "status": "Pago",
+          "total": 20,
+          "totalAberto": 0,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T16:19:18.771Z"
+        }
+      },
+      {
+        "id": "pastor",
+        "dados": {
+          "nome": "Pastor",
+          "nomeNormalizado": "pastor",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 0,
+          "total": 55,
+          "status": "Pago",
+          "atualizadoEm": "2026-12-24T17:28:46.031Z"
+        }
+      },
+      {
+        "id": "paulinho",
+        "dados": {
+          "nome": "Paulinho",
+          "nomeNormalizado": "paulinho",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 0,
+          "total": 55,
+          "status": "Pago",
+          "atualizadoEm": "2026-12-24T17:40:46.940Z"
+        }
+      },
+      {
+        "id": "phayga",
+        "dados": {
+          "nomeNormalizado": "phayga",
+          "atualizadoEm": "2026-12-24T17:34:58.564Z",
+          "criadoEm": "2026-12-24T17:34:58.564Z",
+          "migradoDe": "pedido",
+          "nome": "Phayga"
+        }
+      },
+      {
+        "id": "phe",
+        "dados": {
+          "nome": "Tio Phe",
+          "nomeNormalizado": "phe",
+          "status": "Parcial",
+          "total": 140.5,
+          "totalAberto": 3,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T17:45:00.293Z"
+        }
+      },
+      {
+        "id": "priscila",
+        "dados": {
+          "nome": "Priscila",
+          "nomeNormalizado": "priscila",
+          "status": "Parcial",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 5,
+          "total": 11,
+          "atualizadoEm": "2026-12-24T17:40:19.288Z"
+        }
+      },
+      {
+        "id": "seu-luiz",
+        "dados": {
+          "nome": "Seu Luiz",
+          "nomeNormalizado": "seu-luiz",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 8,
+          "total": 8,
+          "status": "Em aberto",
+          "atualizadoEm": "2026-12-24T17:35:40.717Z"
+        }
+      },
+      {
+        "id": "silvane",
+        "dados": {
+          "nome": "Silvane",
+          "nomeNormalizado": "silvane",
+          "status": "Em aberto",
+          "total": 154.5,
+          "totalAberto": 154.5,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T17:51:41.481Z"
+        }
+      },
+      {
+        "id": "solange",
+        "dados": {
+          "nome": "tia Solange",
+          "nomeNormalizado": "solange",
+          "status": "Pago",
+          "total": 28,
+          "totalAberto": 0,
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T16:19:18.771Z"
+        }
+      },
+      {
+        "id": "sueli",
+        "dados": {
+          "nome": "Tia Sueli",
+          "nomeNormalizado": "sueli",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 0,
+          "total": 72,
+          "status": "Pago",
+          "atualizadoEm": "2026-12-24T17:25:24.198Z"
+        }
+      },
+      {
+        "id": "vo-marli",
+        "dados": {
+          "nome": "Vó Marli",
+          "nomeNormalizado": "vo-marli",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 0,
+          "total": 42,
+          "status": "Pago",
+          "atualizadoEm": "2026-12-24T17:38:16.559Z"
+        }
+      },
+      {
+        "id": "yuri",
+        "dados": {
+          "nomeNormalizado": "yuri",
+          "atualizadoEm": "2026-12-24T17:44:38.549Z",
+          "criadoEm": "2026-12-24T17:44:38.549Z",
+          "migradoDe": "pedido",
+          "nome": "Yuri"
+        }
+      },
+      {
+        "id": "zeila",
+        "dados": {
+          "nome": "Tia Zéila",
+          "nomeNormalizado": "zeila",
+          "status": "Parcial",
+          "migradoDe": "planilha-nova",
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "totalAberto": 9,
+          "total": 14,
+          "atualizadoEm": "2026-12-24T17:36:52.859Z"
+        }
+      }
+    ],
+    "lancamentos": [
+      {
+        "id": "altair-pingo-de-leite-pequeno-1-00",
+        "dados": {
+          "preco": 1,
+          "criadoEm": "2026-12-24T17:30:06.068Z",
+          "atualizadoEm": "2026-12-24T17:30:06.068Z",
+          "nome": "Pingo de leite pequeno",
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "pago": false,
+          "quantidade": 10
+        }
+      },
+      {
+        "id": "altair-sorvete-chocolate-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:30:06.068Z",
+          "atualizadoEm": "2026-12-24T17:30:06.068Z",
+          "nome": "Sorvete chocolate",
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "altair-sorvete-milho-pequeno-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:30:06.068Z",
+          "atualizadoEm": "2026-12-24T17:30:06.068Z",
+          "nome": "Sorvete milho pequeno",
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "pago": false,
+          "quantidade": 2
+        }
+      },
+      {
+        "id": "audrey-amendoim-alho-2-50",
+        "dados": {
+          "preco": 2.5,
+          "criadoEm": "2026-12-24T17:33:34.526Z",
+          "atualizadoEm": "2026-12-24T17:33:34.526Z",
+          "nome": "Amendoim alho",
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "pago": false,
+          "quantidade": 2
+        }
+      },
+      {
+        "id": "audrey-sorvete-de-frutas-brasileirinho-2-50",
+        "dados": {
+          "preco": 2.5,
+          "criadoEm": "2026-12-24T17:33:34.526Z",
+          "atualizadoEm": "2026-12-24T17:33:34.526Z",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "pago": false,
+          "quantidade": 2
+        }
+      },
+      {
+        "id": "elvin-picole-de-maracuja-4-00",
+        "dados": {
+          "preco": 4,
+          "criadoEm": "2026-12-24T17:36:00.780Z",
+          "nome": "picolé de maracujá",
+          "contaId": "elvin",
+          "contaNome": "Elvin",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:36:11.056Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "filha-do-mauro-picole-de-uva-4-00",
+        "dados": {
+          "preco": 4,
+          "criadoEm": "2026-12-24T17:41:54.963Z",
+          "nome": "picolé de uva",
+          "contaId": "filha-do-mauro",
+          "contaNome": "Filha do Mauro",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:42:43.496Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "filha-do-mauro-sorvete-de-frutas-brasileirinho-3-00",
+        "dados": {
+          "preco": 3,
+          "criadoEm": "2026-12-24T17:41:54.963Z",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "contaId": "filha-do-mauro",
+          "contaNome": "Filha do Mauro",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:42:44.203Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "filha-do-mauro-sorvete-milho-pequeno-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:41:54.963Z",
+          "nome": "Sorvete milho pequeno",
+          "contaId": "filha-do-mauro",
+          "contaNome": "Filha do Mauro",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:42:44.915Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "luigi-pingo-de-leite-pequeno-1-00",
+        "dados": {
+          "preco": 1,
+          "criadoEm": "2026-12-24T17:30:45.190Z",
+          "nome": "Pingo de leite pequeno",
+          "contaId": "luigi",
+          "contaNome": "Luigi",
+          "quantidade": 3,
+          "atualizadoEm": "2026-12-24T17:30:48.188Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "luigi-sorvete-chocolate-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:31:49.496Z",
+          "nome": "Sorvete chocolate",
+          "contaId": "luigi",
+          "contaNome": "Luigi",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:31:52.948Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "luigi-sorvete-milho-pequeno-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:30:45.190Z",
+          "nome": "Sorvete milho pequeno",
+          "contaId": "luigi",
+          "contaNome": "Luigi",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:30:49.211Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "marcelo-massinha-frita-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:09:29.822Z",
+          "nome": "massinha frita",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "quantidade": 2,
+          "atualizadoEm": "2026-12-24T17:14:58.351Z",
+          "pago": false
+        }
+      },
+      {
+        "id": "marcelo-pacoquinha-com-chocolate-1-50",
+        "dados": {
+          "preco": 1.5,
+          "criadoEm": "2026-12-24T17:09:29.822Z",
+          "nome": "Paçoquinha com chocolate",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "quantidade": 3,
+          "atualizadoEm": "2026-12-24T17:09:34.639Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "marcelo-sonho-de-valsa-2-00",
+        "dados": {
+          "preco": 2,
+          "criadoEm": "2026-12-24T17:09:29.822Z",
+          "nome": "sonho de valsa",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "quantidade": 3,
+          "atualizadoEm": "2026-12-24T17:15:02.033Z",
+          "pago": false
+        }
+      },
+      {
+        "id": "marcelo-sorvete-milho-pequeno-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:09:29.822Z",
+          "nome": "Sorvete milho pequeno",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "quantidade": 3,
+          "atualizadoEm": "2026-12-24T17:09:36.385Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "marcelo-sorvete-milho-verde-e-chocolate-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:09:29.822Z",
+          "nome": "Sorvete milho verde e chocolate",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:09:37.297Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "migrado-altair-0",
+        "dados": {
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "nome": "Amendoim alho",
+          "quantidade": 2,
+          "preco": 2.5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-altair-1",
+        "dados": {
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "nome": "Doce de leite xupxup",
+          "quantidade": 1,
+          "preco": 2.5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-altair-2",
+        "dados": {
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "nome": "Pingo de leite pequeno",
+          "quantidade": 10,
+          "preco": 1,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-altair-3",
+        "dados": {
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "nome": "Paçoquinha com chocolate",
+          "quantidade": 1,
+          "preco": 1.5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-altair-4",
+        "dados": {
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 1,
+          "preco": 1,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-altair-5",
+        "dados": {
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "nome": "Mini trento",
+          "quantidade": 4,
+          "preco": 1.5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-altair-6",
+        "dados": {
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 1,
+          "preco": 5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-anderson-0",
+        "dados": {
+          "contaId": "anderson",
+          "contaNome": "Tio Anderson",
+          "nome": "2 pizzas Frango e Catupiry + milho pequeno",
+          "quantidade": 1,
+          "preco": 36,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-anderson-1",
+        "dados": {
+          "contaId": "anderson",
+          "contaNome": "Tio Anderson",
+          "nome": "Saldo da semana passada",
+          "quantidade": 1,
+          "preco": 4,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-anderson-2",
+        "dados": {
+          "contaId": "anderson",
+          "contaNome": "Tio Anderson",
+          "nome": "Doce de leite xupxup",
+          "quantidade": 1,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-anderson-3",
+        "dados": {
+          "contaId": "anderson",
+          "contaNome": "Tio Anderson",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 1,
+          "preco": 1.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-audrey-0",
+        "dados": {
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 3,
+          "preco": 1.5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-audrey-1",
+        "dados": {
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "nome": "Caixa de Bis",
+          "quantidade": 1,
+          "preco": 8,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-audrey-2",
+        "dados": {
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "nome": "Amendoim alho",
+          "quantidade": 5,
+          "preco": 2.5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-audrey-3",
+        "dados": {
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 3,
+          "preco": 1,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-audrey-4",
+        "dados": {
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "nome": "Pingo de leite pequeno",
+          "quantidade": 1,
+          "preco": 1,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-audrey-5",
+        "dados": {
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "quantidade": 2,
+          "preco": 2.5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-audrey-6",
+        "dados": {
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "nome": "Sorvete de frutas — Mini saia",
+          "quantidade": 2,
+          "preco": 2.5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-audrey-7",
+        "dados": {
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 1,
+          "preco": 5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-audrey-8",
+        "dados": {
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "nome": "Sorvete de frutas — Mini saia",
+          "quantidade": 1,
+          "preco": 3,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-dalton-0",
+        "dados": {
+          "contaId": "dalton",
+          "contaNome": "Dalton",
+          "nome": "Sorvete de frutas — Mini saia",
+          "quantidade": 1,
+          "preco": 3,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-dilva-0",
+        "dados": {
+          "contaId": "dilva",
+          "contaNome": "Dilva",
+          "nome": "Bala banana",
+          "quantidade": 15,
+          "preco": 0.75,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-filha-do-mauro-0",
+        "dados": {
+          "contaId": "filha-do-mauro",
+          "contaNome": "Filha do Mauro",
+          "nome": "Pizza grande Q/P",
+          "quantidade": 1,
+          "preco": 35,
+          "pago": true,
+          "criadoEm": "2026-12-24T16:15:21.024Z",
+          "atualizadoEm": "2026-12-24T16:15:21.024Z"
+        }
+      },
+      {
+        "id": "migrado-jejeco-0",
+        "dados": {
+          "contaId": "jejeco",
+          "contaNome": "Jejeco",
+          "nome": "Paçoquinha com chocolate",
+          "quantidade": 2,
+          "preco": 1.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-jejeco-1",
+        "dados": {
+          "contaId": "jejeco",
+          "contaNome": "Jejeco",
+          "nome": "Pingo de leite pequeno",
+          "quantidade": 2,
+          "preco": 1,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-jejeco-2",
+        "dados": {
+          "contaId": "jejeco",
+          "contaNome": "Jejeco",
+          "nome": "Amendoim alho",
+          "quantidade": 2,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-jejeco-3",
+        "dados": {
+          "contaId": "jejeco",
+          "contaNome": "Jejeco",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 1,
+          "preco": 5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-juan-0",
+        "dados": {
+          "contaId": "juan",
+          "contaNome": "Juan",
+          "nome": "Amendoim alho",
+          "quantidade": 2,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-juan-1",
+        "dados": {
+          "contaId": "juan",
+          "contaNome": "Juan",
+          "nome": "Picolé maracujá",
+          "quantidade": 1,
+          "preco": 4,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-marcelo-0",
+        "dados": {
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "nome": "Pizza grande Q/P",
+          "quantidade": 1,
+          "preco": 58,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-marcelo-1",
+        "dados": {
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "nome": "3 sorvetes mini (cada sabor)",
+          "quantidade": 1,
+          "preco": 8,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-marcelo-2",
+        "dados": {
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "nome": "Amendoim",
+          "quantidade": 1,
+          "preco": 6,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-marcelo-3",
+        "dados": {
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 5,
+          "preco": 5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-marilia-0",
+        "dados": {
+          "contaId": "marilia",
+          "contaNome": "tia Marilia",
+          "nome": "Paçoquinha com chocolate",
+          "quantidade": 4,
+          "preco": 1.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-marilia-1",
+        "dados": {
+          "contaId": "marilia",
+          "contaNome": "tia Marilia",
+          "nome": "Pingo de leite pequeno",
+          "quantidade": 14,
+          "preco": 1,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-mychele-0",
+        "dados": {
+          "contaId": "mychele",
+          "contaNome": "Mychele",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 1,
+          "preco": 5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-mychele-1",
+        "dados": {
+          "contaId": "mychele",
+          "contaNome": "Mychele",
+          "nome": "Picolé maracujá",
+          "quantidade": 1,
+          "preco": 4,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-mychele-2",
+        "dados": {
+          "contaId": "mychele",
+          "contaNome": "Mychele",
+          "nome": "Sorvete milho verde e chocolate",
+          "quantidade": 1,
+          "preco": 5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-mychele-3",
+        "dados": {
+          "contaId": "mychele",
+          "contaNome": "Mychele",
+          "nome": "Amendoim",
+          "quantidade": 1,
+          "preco": 6,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-pastor-0",
+        "dados": {
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "nome": "Pizza grande Q/P",
+          "quantidade": 1,
+          "preco": 30,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-pastor-1",
+        "dados": {
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "nome": "Doce de leite xupxup",
+          "quantidade": 2,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-pastor-2",
+        "dados": {
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "nome": "Amendoim alho",
+          "quantidade": 5,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-pastor-3",
+        "dados": {
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "nome": "Paçoquinha com chocolate",
+          "quantidade": 1,
+          "preco": 1.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-pastor-4",
+        "dados": {
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "nome": "Amendoim",
+          "quantidade": 1,
+          "preco": 6,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-paulinho-0",
+        "dados": {
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "nome": "Pizza Q/P",
+          "quantidade": 1,
+          "preco": 30,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-paulinho-1",
+        "dados": {
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 4,
+          "preco": 1,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-paulinho-2",
+        "dados": {
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "nome": "Amendoim alho",
+          "quantidade": 4,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-paulinho-3",
+        "dados": {
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "nome": "Amendoim",
+          "quantidade": 1,
+          "preco": 6,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-paulinho-4",
+        "dados": {
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "nome": "Sorvete milho verde e chocolate",
+          "quantidade": 1,
+          "preco": 5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-phe-0",
+        "dados": {
+          "contaId": "phe",
+          "contaNome": "Tio Phe",
+          "nome": "Amendoim alho",
+          "quantidade": 1,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-phe-1",
+        "dados": {
+          "contaId": "phe",
+          "contaNome": "Tio Phe",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 5,
+          "preco": 1,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-phe-2",
+        "dados": {
+          "contaId": "phe",
+          "contaNome": "Tio Phe",
+          "nome": "2 pizzas grandes Q/P e milho",
+          "quantidade": 1,
+          "preco": 40,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-phe-4",
+        "dados": {
+          "contaId": "phe",
+          "contaNome": "Tio Phe",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "quantidade": 1,
+          "preco": 3,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-priscila-0",
+        "dados": {
+          "contaId": "priscila",
+          "contaNome": "Priscila",
+          "nome": "Pingo de leite pequeno",
+          "quantidade": 3,
+          "preco": 1,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-priscila-1",
+        "dados": {
+          "contaId": "priscila",
+          "contaNome": "Priscila",
+          "nome": "Paçoquinha com chocolate",
+          "quantidade": 2,
+          "preco": 1.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-priscila-2",
+        "dados": {
+          "contaId": "priscila",
+          "contaNome": "Priscila",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 1,
+          "preco": 5,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:37:53.761Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "migrado-seu-luiz-0",
+        "dados": {
+          "contaId": "seu-luiz",
+          "contaNome": "Seu Luiz",
+          "nome": "Caixa de Bis",
+          "quantidade": 1,
+          "preco": 8,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:37:52.594Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "migrado-silvane-1",
+        "dados": {
+          "contaId": "silvane",
+          "contaNome": "Silvane",
+          "nome": "Amendoim alho",
+          "quantidade": 3,
+          "preco": 2.5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-silvane-2",
+        "dados": {
+          "contaId": "silvane",
+          "contaNome": "Silvane",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 2,
+          "preco": 1,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-silvane-3",
+        "dados": {
+          "contaId": "silvane",
+          "contaNome": "Silvane",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 1,
+          "preco": 5,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-solange-0",
+        "dados": {
+          "contaId": "solange",
+          "contaNome": "tia Solange",
+          "nome": "Amendoim",
+          "quantidade": 1,
+          "preco": 6,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-solange-1",
+        "dados": {
+          "contaId": "solange",
+          "contaNome": "tia Solange",
+          "nome": "Sonho de valsa",
+          "quantidade": 5,
+          "preco": 2,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-solange-2",
+        "dados": {
+          "contaId": "solange",
+          "contaNome": "tia Solange",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 2,
+          "preco": 5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-solange-3",
+        "dados": {
+          "contaId": "solange",
+          "contaNome": "tia Solange",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 2,
+          "preco": 1,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-sueli-0",
+        "dados": {
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "nome": "Pizza grande Q/P",
+          "quantidade": 1,
+          "preco": 30,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-sueli-1",
+        "dados": {
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 4,
+          "preco": 1.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-sueli-2",
+        "dados": {
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "quantidade": 1,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-sueli-3",
+        "dados": {
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "nome": "Sorvete de frutas — Mini saia",
+          "quantidade": 1,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-sueli-4",
+        "dados": {
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 3,
+          "preco": 5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-sueli-5",
+        "dados": {
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "nome": "Picolé maracujá",
+          "quantidade": 2,
+          "preco": 4,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-sueli-6",
+        "dados": {
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "nome": "Sorvete milho verde e chocolate",
+          "quantidade": 1,
+          "preco": 5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-sueli-7",
+        "dados": {
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "quantidade": 1,
+          "preco": 3,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-vo-marli-0",
+        "dados": {
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "nome": "Sorvete milho pequeno",
+          "quantidade": 1,
+          "preco": 5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-vo-marli-1",
+        "dados": {
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "nome": "Picolé maracujá",
+          "quantidade": 1,
+          "preco": 4,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-vo-marli-2",
+        "dados": {
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "nome": "Sonho de valsa",
+          "quantidade": 6,
+          "preco": 2,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-vo-marli-3",
+        "dados": {
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "nome": "Pingo de leite pequeno",
+          "quantidade": 6,
+          "preco": 1,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-vo-marli-4",
+        "dados": {
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "nome": "Paçoquinha sem chocolate",
+          "quantidade": 10,
+          "preco": 1,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-vo-marli-5",
+        "dados": {
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "nome": "Amendoim alho",
+          "quantidade": 2,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-zeila-0",
+        "dados": {
+          "contaId": "zeila",
+          "contaNome": "Tia Zéila",
+          "nome": "Doce de leite xupxup",
+          "quantidade": 2,
+          "preco": 2.5,
+          "pago": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "migrado-zeila-1",
+        "dados": {
+          "contaId": "zeila",
+          "contaNome": "Tia Zéila",
+          "nome": "Amendoim",
+          "quantidade": 1,
+          "preco": 6,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T17:37:05.154Z",
+          "pago": false
+        }
+      },
+      {
+        "id": "migrado-zeila-2",
+        "dados": {
+          "contaId": "zeila",
+          "contaNome": "Tia Zéila",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "quantidade": 1,
+          "preco": 3,
+          "pago": false,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "pastor-amendoim-alho-2-50",
+        "dados": {
+          "preco": 2.5,
+          "criadoEm": "2026-12-24T17:28:46.031Z",
+          "nome": "Amendoim alho",
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:28:50.560Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "pastor-pacoquinha-com-chocolate-1-50",
+        "dados": {
+          "preco": 1.5,
+          "criadoEm": "2026-12-24T17:28:46.031Z",
+          "nome": "Paçoquinha com chocolate",
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:28:51.716Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "pastor-sorvete-chocolate-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:28:46.031Z",
+          "nome": "Sorvete chocolate",
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:28:52.805Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "paulinho-sorvete-chocolate-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:40:46.940Z",
+          "nome": "Sorvete chocolate",
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:40:51.935Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "paulinho-sorvete-de-frutas-mini-saia-3-00",
+        "dados": {
+          "preco": 3,
+          "criadoEm": "2026-12-24T17:40:46.940Z",
+          "nome": "Sorvete de frutas — Mini saia",
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:40:52.688Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "phayga-picole-de-limao-4-00",
+        "dados": {
+          "preco": 4,
+          "criadoEm": "2026-12-24T17:34:58.564Z",
+          "nome": "picolé de limão",
+          "contaId": "phayga",
+          "contaNome": "Phayga",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:48:20.020Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "phe-sorvete-de-frutas-brasileirinho-2-50",
+        "dados": {
+          "preco": 2.5,
+          "criadoEm": "2026-12-24T17:45:00.293Z",
+          "atualizadoEm": "2026-12-24T17:45:00.293Z",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "contaId": "phe",
+          "contaNome": "Tio Phe",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "phe-sorvete-de-frutas-mini-saia-2-50",
+        "dados": {
+          "preco": 2.5,
+          "criadoEm": "2026-12-24T17:45:00.293Z",
+          "atualizadoEm": "2026-12-24T17:45:00.293Z",
+          "nome": "Sorvete de frutas — Mini saia",
+          "contaId": "phe",
+          "contaNome": "Tio Phe",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "priscila-sorvete-de-frutas-brasileirinho-2-50",
+        "dados": {
+          "preco": 2.5,
+          "criadoEm": "2026-12-24T17:40:19.288Z",
+          "atualizadoEm": "2026-12-24T17:40:19.288Z",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "contaId": "priscila",
+          "contaNome": "Priscila",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "priscila-sorvete-de-frutas-mini-saia-2-50",
+        "dados": {
+          "preco": 2.5,
+          "criadoEm": "2026-12-24T17:40:19.288Z",
+          "atualizadoEm": "2026-12-24T17:40:19.288Z",
+          "nome": "Sorvete de frutas — Mini saia",
+          "contaId": "priscila",
+          "contaNome": "Priscila",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "priscila-sorvete-milho-pequeno-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:40:19.288Z",
+          "atualizadoEm": "2026-12-24T17:40:19.288Z",
+          "nome": "Sorvete milho pequeno",
+          "contaId": "priscila",
+          "contaNome": "Priscila",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "seu-luiz-pacoquinha-sem-chocolate-1-00",
+        "dados": {
+          "preco": 1,
+          "criadoEm": "2026-12-24T17:35:40.717Z",
+          "nome": "Paçoquinha sem chocolate",
+          "contaId": "seu-luiz",
+          "contaNome": "Seu Luiz",
+          "quantidade": 7,
+          "atualizadoEm": "2026-12-24T17:35:44.396Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "silvane-pingo-de-leite-pequeno-1-00",
+        "dados": {
+          "preco": 1,
+          "nome": "Pingo de leite pequeno",
+          "contaId": "silvane",
+          "contaNome": "Silvane",
+          "pago": false,
+          "criadoEm": "2026-12-24T17:51:41.481Z",
+          "atualizadoEm": "2026-12-24T17:51:41.481Z",
+          "quantidade": 40
+        }
+      },
+      {
+        "id": "sueli-caculhinha-zerro-3-50",
+        "dados": {
+          "preco": 3.5,
+          "criadoEm": "2026-12-24T17:25:24.198Z",
+          "nome": "caçulhinha  zerro",
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:25:28.350Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "sueli-massinha-frita-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:25:24.198Z",
+          "nome": "massinha frita",
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:25:28.950Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "sueli-picole-de-limao-4-00",
+        "dados": {
+          "preco": 4,
+          "criadoEm": "2026-12-24T17:25:24.198Z",
+          "nome": "picolé de limão",
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:25:29.510Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "sueli-picole-de-maracuja-4-00",
+        "dados": {
+          "preco": 4,
+          "criadoEm": "2026-12-24T17:25:24.198Z",
+          "nome": "picolé de maracujá",
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "quantidade": 1,
+          "atualizadoEm": "2026-12-24T17:25:30.480Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "vo-marli-picole-de-limao-4-00",
+        "dados": {
+          "preco": 4,
+          "criadoEm": "2026-12-24T17:38:16.559Z",
+          "atualizadoEm": "2026-12-24T17:38:16.559Z",
+          "nome": "picolé de limão",
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "vo-marli-picole-de-uva-4-00",
+        "dados": {
+          "preco": 4,
+          "criadoEm": "2026-12-24T17:38:16.559Z",
+          "atualizadoEm": "2026-12-24T17:38:16.559Z",
+          "nome": "picolé de uva",
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "vo-marli-sorvete-de-frutas-brasileirinho-3-00",
+        "dados": {
+          "preco": 3,
+          "criadoEm": "2026-12-24T17:38:16.559Z",
+          "atualizadoEm": "2026-12-24T17:38:16.559Z",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "vo-marli-sorvete-milho-pequeno-5-00",
+        "dados": {
+          "preco": 5,
+          "criadoEm": "2026-12-24T17:38:16.559Z",
+          "atualizadoEm": "2026-12-24T17:38:16.559Z",
+          "nome": "Sorvete milho pequeno",
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "pago": false,
+          "quantidade": 1
+        }
+      },
+      {
+        "id": "yuri-pacoquinha-com-chocolate-1-50",
+        "dados": {
+          "preco": 1.5,
+          "criadoEm": "2026-12-24T17:44:38.549Z",
+          "nome": "Paçoquinha com chocolate",
+          "contaId": "yuri",
+          "contaNome": "Yuri",
+          "quantidade": 2,
+          "atualizadoEm": "2026-12-24T17:57:43.278Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "yuri-picole-de-maracuja-4-00",
+        "dados": {
+          "preco": 4,
+          "criadoEm": "2026-12-24T17:44:38.549Z",
+          "nome": "picolé de maracujá",
+          "contaId": "yuri",
+          "contaNome": "Yuri",
+          "quantidade": 2,
+          "atualizadoEm": "2026-12-24T17:57:44.070Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "yuri-sonho-de-valsa-2-00",
+        "dados": {
+          "preco": 2,
+          "criadoEm": "2026-12-24T17:44:38.549Z",
+          "nome": "sonho de valsa",
+          "contaId": "yuri",
+          "contaNome": "Yuri",
+          "quantidade": 4,
+          "atualizadoEm": "2026-12-24T17:57:44.865Z",
+          "pago": true
+        }
+      },
+      {
+        "id": "zeila-picole-de-uva-4-00",
+        "dados": {
+          "preco": 4,
+          "criadoEm": "2026-12-24T17:36:52.859Z",
+          "atualizadoEm": "2026-12-24T17:36:52.859Z",
+          "nome": "picolé de uva",
+          "contaId": "zeila",
+          "contaNome": "Tia Zéila",
+          "pago": false,
+          "quantidade": 1
+        }
+      }
+    ],
+    "cardapio": [
+      {
+        "id": "custom-1798131760375",
+        "dados": {
+          "preco": 5,
+          "emoji": "🍽️",
+          "categoria": "Salgados",
+          "nome": "massinha frita",
+          "id": "custom-1798131760375",
+          "descricao": "Item do cardápio",
+          "estoque": 17,
+          "atualizadoEm": "2026-12-24T17:25:24.198Z"
+        }
+      },
+      {
+        "id": "custom-1798131921487",
+        "dados": {
+          "preco": 2,
+          "emoji": "🍬",
+          "categoria": "Doces",
+          "nome": "sonho de valsa",
+          "id": "custom-1798131921487",
+          "descricao": "Item do cardápio",
+          "estoque": 13,
+          "atualizadoEm": "2026-12-24T17:44:38.549Z"
+        }
+      },
+      {
+        "id": "custom-1798132708740",
+        "dados": {
+          "preco": 3.5,
+          "emoji": "🍽️",
+          "categoria": "Bebidas",
+          "nome": "caçulhinha  zerro",
+          "id": "custom-1798132708740",
+          "descricao": "Item do cardápio",
+          "estoque": 19,
+          "atualizadoEm": "2026-12-24T17:25:24.198Z"
+        }
+      },
+      {
+        "id": "custom-1798132808156",
+        "dados": {
+          "preco": 4,
+          "emoji": "🍦",
+          "categoria": "Sorvetes",
+          "nome": "picolé de maracujá",
+          "id": "custom-1798132808156",
+          "descricao": "Item do cardápio",
+          "estoque": 16,
+          "atualizadoEm": "2026-12-24T17:44:38.549Z"
+        }
+      },
+      {
+        "id": "custom-1798132838668",
+        "dados": {
+          "preco": 4,
+          "emoji": "🍦",
+          "categoria": "Sorvetes",
+          "nome": "picolé de uva",
+          "id": "custom-1798132838668",
+          "descricao": "Item do cardápio",
+          "estoque": 17,
+          "atualizadoEm": "2026-12-24T17:41:54.963Z"
+        }
+      },
+      {
+        "id": "custom-1798132872028",
+        "dados": {
+          "preco": 4,
+          "emoji": "🍦",
+          "categoria": "Sorvetes",
+          "nome": "picolé de limão",
+          "id": "custom-1798132872028",
+          "descricao": "Item do cardápio",
+          "estoque": 17,
+          "atualizadoEm": "2026-12-24T17:38:16.559Z"
+        }
+      },
+      {
+        "id": "custom-1798133097036",
+        "dados": {
+          "preco": 1.5,
+          "estoque": 20,
+          "emoji": "🍬",
+          "categoria": "Doces",
+          "atualizadoEm": "2026-12-24T17:27:08.591Z",
+          "nome": "mini trento",
+          "id": "custom-1798133097036",
+          "descricao": "Item do cardápio"
+        }
+      },
+      {
+        "id": "prod-1",
+        "dados": {
+          "id": "prod-1",
+          "nome": "Amendoim",
+          "descricao": "Pacotinho de amendoim — R$ 2,50",
+          "preco": 2.5,
+          "categoria": "Salgados",
+          "emoji": "🥜",
+          "estoque": 50,
+          "atualizadoEm": "2026-12-14T03:42:23.880Z"
+        }
+      },
+      {
+        "id": "prod-10",
+        "dados": {
+          "id": "prod-10",
+          "nome": "Sorvete de frutas — Brasileirinho",
+          "descricao": "R$ 3,00 cada — leve 2 sorvetes de frutas por R$ 5,00",
+          "preco": 3,
+          "categoria": "Sorvetes",
+          "emoji": "🍧",
+          "promo": {
+            "qtd": 2,
+            "preco": 5,
+            "grupo": "sorvete-frutas"
+          },
+          "estoque": 44,
+          "atualizadoEm": "2026-12-24T17:45:00.293Z"
+        }
+      },
+      {
+        "id": "prod-11",
+        "dados": {
+          "id": "prod-11",
+          "nome": "Amendoim alho",
+          "descricao": "Pacotinho de amendoim com alho",
+          "preco": 2.5,
+          "categoria": "Salgados",
+          "emoji": "🧄",
+          "estoque": 47,
+          "atualizadoEm": "2026-12-24T17:33:34.526Z"
+        }
+      },
+      {
+        "id": "prod-12",
+        "dados": {
+          "id": "prod-12",
+          "nome": "Caixa de Bis",
+          "descricao": "Caixa com vários biscoitos — R$ 8,00",
+          "preco": 8,
+          "categoria": "Doces",
+          "emoji": "📦",
+          "estoque": 50,
+          "atualizadoEm": "2026-12-14T03:42:23.880Z"
+        }
+      },
+      {
+        "id": "prod-16",
+        "dados": {
+          "id": "prod-16",
+          "nome": "Sorvete milho pequeno",
+          "descricao": "Milho verde pequeno",
+          "preco": 5,
+          "categoria": "Sorvetes",
+          "emoji": "🌽",
+          "estoque": 41,
+          "atualizadoEm": "2026-12-24T17:41:54.963Z"
+        }
+      },
+      {
+        "id": "prod-17",
+        "dados": {
+          "id": "prod-17",
+          "nome": "Sorvete de frutas — Mini saia",
+          "descricao": "R$ 3,00 cada — leve 2 sorvetes de frutas por R$ 5,00",
+          "preco": 3,
+          "categoria": "Sorvetes",
+          "emoji": "🍨",
+          "promo": {
+            "qtd": 2,
+            "preco": 5,
+            "grupo": "sorvete-frutas"
+          },
+          "estoque": 47,
+          "atualizadoEm": "2026-12-24T17:45:00.293Z"
+        }
+      },
+      {
+        "id": "prod-2",
+        "dados": {
+          "id": "prod-2",
+          "nome": "Paçoquinha com chocolate",
+          "descricao": "R$ 1,50",
+          "preco": 1.5,
+          "categoria": "Doces",
+          "emoji": "🍫",
+          "estoque": 44,
+          "atualizadoEm": "2026-12-24T17:44:38.549Z"
+        }
+      },
+      {
+        "id": "prod-3",
+        "dados": {
+          "id": "prod-3",
+          "nome": "Paçoquinha sem chocolate",
+          "descricao": "R$ 1,00",
+          "preco": 1,
+          "categoria": "Doces",
+          "emoji": "🍬",
+          "estoque": 43,
+          "atualizadoEm": "2026-12-24T17:35:40.717Z"
+        }
+      },
+      {
+        "id": "prod-4",
+        "dados": {
+          "id": "prod-4",
+          "nome": "Bala banana",
+          "descricao": "R$ 0,75",
+          "preco": 0.75,
+          "categoria": "Doces",
+          "emoji": "🍌",
+          "estoque": 50,
+          "atualizadoEm": "2026-12-14T03:42:23.880Z"
+        }
+      },
+      {
+        "id": "prod-5",
+        "dados": {
+          "id": "prod-5",
+          "nome": "Paçoquinha 0call",
+          "descricao": "R$ 1,50",
+          "preco": 1.5,
+          "categoria": "Doces",
+          "emoji": "🍪",
+          "estoque": 50,
+          "atualizadoEm": "2026-12-14T03:42:23.880Z"
+        }
+      },
+      {
+        "id": "prod-6",
+        "dados": {
+          "id": "prod-6",
+          "descricao": "3 por R$ 1,00",
+          "preco": 1,
+          "categoria": "Doces",
+          "emoji": "🍫",
+          "estoque": 50,
+          "atualizadoEm": "2026-12-24T16:02:25.964Z",
+          "nome": "Bis"
+        }
+      },
+      {
+        "id": "prod-7",
+        "dados": {
+          "id": "prod-7",
+          "nome": "Pingo de leite pequeno",
+          "descricao": "R$ 1,00",
+          "preco": 1,
+          "categoria": "Doces",
+          "emoji": "🥛",
+          "estoque": 197,
+          "atualizadoEm": "2026-12-24T17:51:41.481Z"
+        }
+      },
+      {
+        "id": "prod-8",
+        "dados": {
+          "id": "prod-8",
+          "nome": "Doce de leite xupxup",
+          "descricao": "R$ 2,50",
+          "preco": 2.5,
+          "categoria": "Doces",
+          "emoji": "🍮",
+          "estoque": 50,
+          "atualizadoEm": "2026-12-14T03:42:23.880Z"
+        }
+      },
+      {
+        "id": "prod-9",
+        "dados": {
+          "id": "prod-9",
+          "descricao": "R$ 5,00",
+          "preco": 5,
+          "categoria": "Sorvetes",
+          "emoji": "🍦",
+          "nome": "Sorvete chocolate",
+          "estoque": 45,
+          "atualizadoEm": "2026-12-24T17:40:46.940Z"
+        }
+      }
+    ],
+    "historico": [
+      {
+        "id": "05vhuu0hDEJ3LRINkMYf",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Marcelo: massinha frita marcado como em aberto",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "marcelo-massinha-frita-5-00",
+            "anterior": true
+          },
+          "criadoEm": "2026-12-24T17:14:58.351Z"
+        }
+      },
+      {
+        "id": "1gPVJuJEZB7VnwVofZd9",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Luigi: 3× Pingo de leite pequeno, 1× Sorvete milho pequeno (+ R$ 8,00)",
+          "contaId": "luigi",
+          "contaNome": "Luigi",
+          "valor": 8,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "luigi-pingo-de-leite-pequeno-1-00",
+                "produtoId": "prod-7",
+                "nome": "Pingo de leite pequeno",
+                "quantidade": 3,
+                "preco": 1
+              },
+              {
+                "lancamentoId": "luigi-sorvete-milho-pequeno-5-00",
+                "produtoId": "prod-16",
+                "nome": "Sorvete milho pequeno",
+                "quantidade": 1,
+                "preco": 5
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:30:45.190Z"
+        }
+      },
+      {
+        "id": "23gQ1WYtCpQqUp7kD5Pp",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Elvin: 1× picolé de maracujá (+ R$ 4,00)",
+          "contaId": "elvin",
+          "contaNome": "Elvin",
+          "valor": 4,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "elvin-picole-de-maracuja-4-00",
+                "produtoId": "custom-1798132808156",
+                "nome": "picolé de maracujá",
+                "quantidade": 1,
+                "preco": 4
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:36:00.780Z"
+        }
+      },
+      {
+        "id": "4jxZrhiK65ZyuccFDbAb",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Pastor: 1× Amendoim alho, 1× Paçoquinha com chocolate, 1× Sorvete chocolate (+ R$ 9,00)",
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "valor": 9,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "pastor-amendoim-alho-2-50",
+                "produtoId": "prod-11",
+                "nome": "Amendoim alho",
+                "quantidade": 1,
+                "preco": 2.5
+              },
+              {
+                "lancamentoId": "pastor-pacoquinha-com-chocolate-1-50",
+                "produtoId": "prod-2",
+                "nome": "Paçoquinha com chocolate",
+                "quantidade": 1,
+                "preco": 1.5
+              },
+              {
+                "lancamentoId": "pastor-sorvete-chocolate-5-00",
+                "produtoId": "prod-9",
+                "nome": "Sorvete chocolate",
+                "quantidade": 1,
+                "preco": 5
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:28:46.031Z"
+        }
+      },
+      {
+        "id": "5Mo8LLiFP2x8JIMthiFM",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto Pingo de leite pequeno editado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "prod-7",
+            "anterior": {
+              "id": "prod-7",
+              "nome": "Pingo de leite pequeno",
+              "descricao": "R$ 1,00",
+              "preco": 1,
+              "categoria": "Doces",
+              "emoji": "🥛",
+              "estoque": 0
+            }
+          },
+          "criadoEm": "2026-12-24T17:51:15.016Z"
+        }
+      },
+      {
+        "id": "7cn8TZt6UIRrILzfg9Sn",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Tia Sueli: 1× massinha frita, 1× caçulhinha  zerro, 1× picolé de maracujá, 1× picolé de limão (+ R$ 16,50)",
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "valor": 16.5,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "sueli-massinha-frita-5-00",
+                "produtoId": "custom-1798131760375",
+                "nome": "massinha frita",
+                "quantidade": 1,
+                "preco": 5
+              },
+              {
+                "lancamentoId": "sueli-caculhinha-zerro-3-50",
+                "produtoId": "custom-1798132708740",
+                "nome": "caçulhinha  zerro",
+                "quantidade": 1,
+                "preco": 3.5
+              },
+              {
+                "lancamentoId": "sueli-picole-de-maracuja-4-00",
+                "produtoId": "custom-1798132808156",
+                "nome": "picolé de maracujá",
+                "quantidade": 1,
+                "preco": 4
+              },
+              {
+                "lancamentoId": "sueli-picole-de-limao-4-00",
+                "produtoId": "custom-1798132872028",
+                "nome": "picolé de limão",
+                "quantidade": 1,
+                "preco": 4
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:25:24.198Z"
+        }
+      },
+      {
+        "id": "7quEVN4K02wizRAWrtho",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Filha do Mauro: 1× Sorvete de frutas — Brasileirinho, 1× Sorvete milho pequeno, 1× picolé de uva (+ R$ 12,00)",
+          "contaId": "filha-do-mauro",
+          "contaNome": "Filha do Mauro",
+          "valor": 12,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "filha-do-mauro-sorvete-de-frutas-brasileirinho-3-00",
+                "produtoId": "prod-10",
+                "nome": "Sorvete de frutas — Brasileirinho",
+                "quantidade": 1,
+                "preco": 3
+              },
+              {
+                "lancamentoId": "filha-do-mauro-sorvete-milho-pequeno-5-00",
+                "produtoId": "prod-16",
+                "nome": "Sorvete milho pequeno",
+                "quantidade": 1,
+                "preco": 5
+              },
+              {
+                "lancamentoId": "filha-do-mauro-picole-de-uva-4-00",
+                "produtoId": "custom-1798132838668",
+                "nome": "picolé de uva",
+                "quantidade": 1,
+                "preco": 4
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:41:54.963Z"
+        }
+      },
+      {
+        "id": "8vhZLmv4XaIXDjzQJzBZ",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Tia Zéila: 1× picolé de uva (+ R$ 4,00)",
+          "contaId": "zeila",
+          "contaNome": "Tia Zéila",
+          "valor": 4,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "zeila-picole-de-uva-4-00",
+                "produtoId": "custom-1798132838668",
+                "nome": "picolé de uva",
+                "quantidade": 1,
+                "preco": 4
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:36:52.859Z"
+        }
+      },
+      {
+        "id": "a7Kq0Jcq8N3AkMCtjzG0",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Elvin: picolé de maracujá marcado como pago",
+          "contaId": "elvin",
+          "contaNome": "Elvin",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "elvin-picole-de-maracuja-4-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:36:11.056Z"
+        }
+      },
+      {
+        "id": "aav3qf5nQJ4GSYUjbwHi",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Tia Sueli: picolé de maracujá marcado como pago",
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "sueli-picole-de-maracuja-4-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:25:30.480Z"
+        }
+      },
+      {
+        "id": "Ag4DQRC1LmAx1DGN12tK",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Marcelo: Paçoquinha com chocolate marcado como pago",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "marcelo-pacoquinha-com-chocolate-1-50",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:09:34.639Z"
+        }
+      },
+      {
+        "id": "ArsYhHs949lPC6sX8y5I",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto sonho de valsa adicionado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "custom-1798131921487",
+            "anterior": null
+          },
+          "criadoEm": "2026-12-24T17:07:33.356Z"
+        }
+      },
+      {
+        "id": "bxssfZ3XUFxQYNPEMQ23",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto picolé de limão adicionado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "custom-1798132872028",
+            "anterior": null
+          },
+          "criadoEm": "2026-12-24T17:23:23.583Z"
+        }
+      },
+      {
+        "id": "chi4YxsEF4ZjrNVf1bmQ",
+        "dados": {
+          "tipo": "remocao-item",
+          "descricao": "Pastel removido da conta de Silvane",
+          "contaId": "silvane",
+          "contaNome": "Silvane",
+          "desfeito": false,
+          "dados": {
+            "lancamento": {
+              "id": "migrado-silvane-0",
+              "contaId": "silvane",
+              "contaNome": "Silvane",
+              "nome": "Pastel",
+              "quantidade": 14,
+              "preco": 10,
+              "pago": false
+            }
+          },
+          "criadoEm": "2026-12-24T17:49:14.256Z"
+        }
+      },
+      {
+        "id": "D4JmnmNo5yeyptx5gwiE",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Pastor: Amendoim alho marcado como pago",
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "pastor-amendoim-alho-2-50",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:28:50.560Z"
+        }
+      },
+      {
+        "id": "d7s31H5BNMbQfr4fqWG4",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Marcelo: 2× massinha frita, 3× sonho de valsa, 3× Sorvete milho pequeno, 1× Sorvete milho verde e chocolate, 3× Paçoquinha com chocolate (+ R$ 40,50)",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "valor": 40.5,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "marcelo-massinha-frita-5-00",
+                "produtoId": "custom-1798131760375",
+                "nome": "massinha frita",
+                "quantidade": 2,
+                "preco": 5
+              },
+              {
+                "lancamentoId": "marcelo-sonho-de-valsa-2-00",
+                "produtoId": "custom-1798131921487",
+                "nome": "sonho de valsa",
+                "quantidade": 3,
+                "preco": 2
+              },
+              {
+                "lancamentoId": "marcelo-sorvete-milho-pequeno-5-00",
+                "produtoId": "prod-16",
+                "nome": "Sorvete milho pequeno",
+                "quantidade": 3,
+                "preco": 5
+              },
+              {
+                "lancamentoId": "marcelo-sorvete-milho-verde-e-chocolate-5-00",
+                "produtoId": "prod-9",
+                "nome": "Sorvete milho verde e chocolate",
+                "quantidade": 1,
+                "preco": 5
+              },
+              {
+                "lancamentoId": "marcelo-pacoquinha-com-chocolate-1-50",
+                "produtoId": "prod-2",
+                "nome": "Paçoquinha com chocolate",
+                "quantidade": 3,
+                "preco": 1.5
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:09:29.822Z"
+        }
+      },
+      {
+        "id": "eC554Gfe1VLeahYSxRfM",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Luigi: Pingo de leite pequeno marcado como pago",
+          "contaId": "luigi",
+          "contaNome": "Luigi",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "luigi-pingo-de-leite-pequeno-1-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:30:48.188Z"
+        }
+      },
+      {
+        "id": "eCf12zPj8EqNCBr20L7A",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto picolé de uva adicionado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "custom-1798132838668",
+            "anterior": null
+          },
+          "criadoEm": "2026-12-24T17:22:50.298Z"
+        }
+      },
+      {
+        "id": "eq7sr3yFhwsJXdUghv77",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Tia Sueli: picolé de limão marcado como pago",
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "sueli-picole-de-limao-4-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:25:29.510Z"
+        }
+      },
+      {
+        "id": "F8IggHbDrvlXRBctUTQK",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Yuri: Paçoquinha com chocolate marcado como pago",
+          "contaId": "yuri",
+          "contaNome": "Yuri",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "yuri-pacoquinha-com-chocolate-1-50",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:57:43.278Z"
+        }
+      },
+      {
+        "id": "FA4iSZo0wi4OBeib3fnQ",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Tia Sueli: caçulhinha  zerro marcado como pago",
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "sueli-caculhinha-zerro-3-50",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:25:28.350Z"
+        }
+      },
+      {
+        "id": "fMHzpkWftB7BdLgzQxOD",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Yuri: sonho de valsa marcado como pago",
+          "contaId": "yuri",
+          "contaNome": "Yuri",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "yuri-sonho-de-valsa-2-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:57:44.865Z"
+        }
+      },
+      {
+        "id": "FO0gFijyfnXS9kfu4Euk",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Luigi: Sorvete chocolate marcado como pago",
+          "contaId": "luigi",
+          "contaNome": "Luigi",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "luigi-sorvete-chocolate-5-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:31:52.948Z"
+        }
+      },
+      {
+        "id": "g4TiWT2m2kM8ygZKz6Km",
+        "dados": {
+          "tipo": "remocao-item",
+          "descricao": "Pastel removido da conta de Tio Phe",
+          "contaId": "phe",
+          "contaNome": "Tio Phe",
+          "desfeito": false,
+          "dados": {
+            "lancamento": {
+              "id": "migrado-phe-3",
+              "contaId": "phe",
+              "contaNome": "Tio Phe",
+              "nome": "Pastel",
+              "quantidade": 9,
+              "preco": 10,
+              "pago": true
+            }
+          },
+          "criadoEm": "2026-12-24T17:26:09.878Z"
+        }
+      },
+      {
+        "id": "GAapamOSUP1ejV9YFtWP",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Paulinho: 1× Sorvete de frutas — Mini saia, 1× Sorvete chocolate (+ R$ 8,00)",
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "valor": 8,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "paulinho-sorvete-de-frutas-mini-saia-3-00",
+                "produtoId": "prod-17",
+                "nome": "Sorvete de frutas — Mini saia",
+                "quantidade": 1,
+                "preco": 3
+              },
+              {
+                "lancamentoId": "paulinho-sorvete-chocolate-5-00",
+                "produtoId": "prod-9",
+                "nome": "Sorvete chocolate",
+                "quantidade": 1,
+                "preco": 5
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:40:46.940Z"
+        }
+      },
+      {
+        "id": "gjLCZ0NzjiDygFLtRHmE",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto mini trento adicionado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "custom-1798133097036",
+            "anterior": null
+          },
+          "criadoEm": "2026-12-24T17:27:08.591Z"
+        }
+      },
+      {
+        "id": "Gke04o2iebTAcZt49AiS",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Tia Sueli: massinha frita marcado como pago",
+          "contaId": "sueli",
+          "contaNome": "Tia Sueli",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "sueli-massinha-frita-5-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:25:28.950Z"
+        }
+      },
+      {
+        "id": "GpBP37GS7mzS8hhvXCkW",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Phayga: picolé de limão marcado como pago",
+          "contaId": "phayga",
+          "contaNome": "Phayga",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "phayga-picole-de-limao-4-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:48:20.020Z"
+        }
+      },
+      {
+        "id": "gtcy10XRFmdTYC6LxNWD",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Marcelo: massinha frita marcado como pago",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "marcelo-massinha-frita-5-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:09:33.599Z"
+        }
+      },
+      {
+        "id": "GWMhsMMbG5Qo5AIW4vqI",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Marcelo: sonho de valsa marcado como pago",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "marcelo-sonho-de-valsa-2-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:09:35.557Z"
+        }
+      },
+      {
+        "id": "iYdIXnsgVfJILTXnpJgE",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Paulinho: Sorvete chocolate marcado como pago",
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "paulinho-sorvete-chocolate-5-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:40:51.935Z"
+        }
+      },
+      {
+        "id": "jsUg27H8UK5RgZVjl28W",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Filha do Mauro: Sorvete milho pequeno marcado como pago",
+          "contaId": "filha-do-mauro",
+          "contaNome": "Filha do Mauro",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "filha-do-mauro-sorvete-milho-pequeno-5-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:42:44.915Z"
+        }
+      },
+      {
+        "id": "JVzbWo5hDqglOIkKCnxm",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Seu Luiz: 7× Paçoquinha sem chocolate (+ R$ 7,00)",
+          "contaId": "seu-luiz",
+          "contaNome": "Seu Luiz",
+          "valor": 7,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "seu-luiz-pacoquinha-sem-chocolate-1-00",
+                "produtoId": "prod-3",
+                "nome": "Paçoquinha sem chocolate",
+                "quantidade": 7,
+                "preco": 1
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:35:40.717Z"
+        }
+      },
+      {
+        "id": "LnnbNm22jDfSOHPk1CQw",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Seu Luiz: Caixa de Bis marcado como pago",
+          "contaId": "seu-luiz",
+          "contaNome": "Seu Luiz",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "migrado-seu-luiz-0",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T15:37:52.594Z"
+        }
+      },
+      {
+        "id": "LzPKm5VrOYLPFzklkTqO",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Vó Marli: 1× Sorvete de frutas — Brasileirinho, 1× picolé de limão, 1× Sorvete milho pequeno, 1× picolé de uva (+ R$ 16,00)",
+          "contaId": "vo-marli",
+          "contaNome": "Vó Marli",
+          "valor": 16,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "vo-marli-sorvete-de-frutas-brasileirinho-3-00",
+                "produtoId": "prod-10",
+                "nome": "Sorvete de frutas — Brasileirinho",
+                "quantidade": 1,
+                "preco": 3
+              },
+              {
+                "lancamentoId": "vo-marli-picole-de-limao-4-00",
+                "produtoId": "custom-1798132872028",
+                "nome": "picolé de limão",
+                "quantidade": 1,
+                "preco": 4
+              },
+              {
+                "lancamentoId": "vo-marli-sorvete-milho-pequeno-5-00",
+                "produtoId": "prod-16",
+                "nome": "Sorvete milho pequeno",
+                "quantidade": 1,
+                "preco": 5
+              },
+              {
+                "lancamentoId": "vo-marli-picole-de-uva-4-00",
+                "produtoId": "custom-1798132838668",
+                "nome": "picolé de uva",
+                "quantidade": 1,
+                "preco": 4
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:38:16.559Z"
+        }
+      },
+      {
+        "id": "n4MjH7tMKNa3EblW4bRO",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Tio Phe: 1× Sorvete de frutas — Mini saia, 1× Sorvete de frutas — Brasileirinho (+ R$ 5,00)",
+          "contaId": "phe",
+          "contaNome": "Tio Phe",
+          "valor": 5,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "phe-sorvete-de-frutas-mini-saia-2-50",
+                "produtoId": "prod-17",
+                "nome": "Sorvete de frutas — Mini saia",
+                "quantidade": 1,
+                "preco": 2.5
+              },
+              {
+                "lancamentoId": "phe-sorvete-de-frutas-brasileirinho-2-50",
+                "produtoId": "prod-10",
+                "nome": "Sorvete de frutas — Brasileirinho",
+                "quantidade": 1,
+                "preco": 2.5
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:45:00.293Z"
+        }
+      },
+      {
+        "id": "NKD2gNVE6ktLdTf7lPk1",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Seu Luiz: Paçoquinha sem chocolate marcado como pago",
+          "contaId": "seu-luiz",
+          "contaNome": "Seu Luiz",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "seu-luiz-pacoquinha-sem-chocolate-1-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:35:44.396Z"
+        }
+      },
+      {
+        "id": "OmWVoZHj9pzk3tdc6RxC",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Marcelo: sonho de valsa marcado como em aberto",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "marcelo-sonho-de-valsa-2-00",
+            "anterior": true
+          },
+          "criadoEm": "2026-12-24T17:15:02.033Z"
+        }
+      },
+      {
+        "id": "os7U8ZMMV6LZrxnPCXVI",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Tia Zéila: Amendoim marcado como em aberto",
+          "contaId": "zeila",
+          "contaNome": "Tia Zéila",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "migrado-zeila-1",
+            "anterior": true
+          },
+          "criadoEm": "2026-12-24T17:37:05.154Z"
+        }
+      },
+      {
+        "id": "oULysUXUpzDcEwoop33w",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto picolé de maracujá adicionado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "custom-1798132808156",
+            "anterior": null
+          },
+          "criadoEm": "2026-12-24T17:22:20.757Z"
+        }
+      },
+      {
+        "id": "qf7JzDdrmXD26nNI7bqr",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto caçulhinha  zerro adicionado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "custom-1798132708740",
+            "anterior": null
+          },
+          "criadoEm": "2026-12-24T17:20:40.608Z"
+        }
+      },
+      {
+        "id": "QfvuoGqkI7fi9v3jBe4E",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Silvane: 3× Pingo de leite pequeno (+ R$ 3,00)",
+          "contaId": "silvane",
+          "contaNome": "Silvane",
+          "valor": 3,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "silvane-pingo-de-leite-pequeno-1-00",
+                "produtoId": "prod-7",
+                "nome": "Pingo de leite pequeno",
+                "quantidade": 3,
+                "preco": 1
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:51:41.481Z"
+        }
+      },
+      {
+        "id": "QLUFJYcL9d2OQ5XDKnl6",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Pastor: Paçoquinha com chocolate marcado como pago",
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "pastor-pacoquinha-com-chocolate-1-50",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:28:51.716Z"
+        }
+      },
+      {
+        "id": "qWmJnJVfF6Eo2wBTRv4D",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Yuri: 2× picolé de maracujá, 2× Paçoquinha com chocolate, 4× sonho de valsa (+ R$ 19,00)",
+          "contaId": "yuri",
+          "contaNome": "Yuri",
+          "valor": 19,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "yuri-picole-de-maracuja-4-00",
+                "produtoId": "custom-1798132808156",
+                "nome": "picolé de maracujá",
+                "quantidade": 2,
+                "preco": 4
+              },
+              {
+                "lancamentoId": "yuri-pacoquinha-com-chocolate-1-50",
+                "produtoId": "prod-2",
+                "nome": "Paçoquinha com chocolate",
+                "quantidade": 2,
+                "preco": 1.5
+              },
+              {
+                "lancamentoId": "yuri-sonho-de-valsa-2-00",
+                "produtoId": "custom-1798131921487",
+                "nome": "sonho de valsa",
+                "quantidade": 4,
+                "preco": 2
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:44:38.549Z"
+        }
+      },
+      {
+        "id": "QZRZ4kAZA02MkXXHRzdU",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto massinha frita adicionado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "custom-1798131760375",
+            "anterior": null
+          },
+          "criadoEm": "2026-12-24T17:04:52.267Z"
+        }
+      },
+      {
+        "id": "R4HDmXnJidrI15g6yUAK",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Pastor: Sorvete chocolate marcado como pago",
+          "contaId": "pastor",
+          "contaNome": "Pastor",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "pastor-sorvete-chocolate-5-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:28:52.805Z"
+        }
+      },
+      {
+        "id": "R9Decn1pRQ2Wbz2YChZJ",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Paulinho: Sorvete de frutas — Mini saia marcado como pago",
+          "contaId": "paulinho",
+          "contaNome": "Paulinho",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "paulinho-sorvete-de-frutas-mini-saia-3-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:40:52.688Z"
+        }
+      },
+      {
+        "id": "RxQNNlxmswIPIfjeJNkq",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Tio Altair: 10× Pingo de leite pequeno, 1× Sorvete chocolate, 2× Sorvete milho pequeno (+ R$ 25,00)",
+          "contaId": "altair",
+          "contaNome": "Tio Altair",
+          "valor": 25,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "altair-pingo-de-leite-pequeno-1-00",
+                "produtoId": "prod-7",
+                "nome": "Pingo de leite pequeno",
+                "quantidade": 10,
+                "preco": 1
+              },
+              {
+                "lancamentoId": "altair-sorvete-chocolate-5-00",
+                "produtoId": "prod-9",
+                "nome": "Sorvete chocolate",
+                "quantidade": 1,
+                "preco": 5
+              },
+              {
+                "lancamentoId": "altair-sorvete-milho-pequeno-5-00",
+                "produtoId": "prod-16",
+                "nome": "Sorvete milho pequeno",
+                "quantidade": 2,
+                "preco": 5
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:30:06.068Z"
+        }
+      },
+      {
+        "id": "ryRp4uzpPSQHOhl8E4Sa",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Filha do Mauro: picolé de uva marcado como pago",
+          "contaId": "filha-do-mauro",
+          "contaNome": "Filha do Mauro",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "filha-do-mauro-picole-de-uva-4-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:42:43.496Z"
+        }
+      },
+      {
+        "id": "S2R5xB5RxV6RWtvJH3CI",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Tia Zéila: Amendoim marcado como pago",
+          "contaId": "zeila",
+          "contaNome": "Tia Zéila",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "migrado-zeila-1",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:37:03.861Z"
+        }
+      },
+      {
+        "id": "sFsSYpEAHMf4KnV4TRLj",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Marcelo: Sorvete milho verde e chocolate marcado como pago",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "marcelo-sorvete-milho-verde-e-chocolate-5-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:09:37.297Z"
+        }
+      },
+      {
+        "id": "TJRziapRhzky1kRuT3T2",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto Bis editado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "prod-6",
+            "anterior": {
+              "id": "prod-6",
+              "nome": "Biz",
+              "descricao": "3 por R$ 1,00",
+              "preco": 1,
+              "categoria": "Doces",
+              "emoji": "🍫",
+              "estoque": 50
+            }
+          },
+          "criadoEm": "2026-12-24T16:02:25.964Z"
+        }
+      },
+      {
+        "id": "tOyBYlFY7PdWXdEqSKKS",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Marcelo: Sorvete milho pequeno marcado como pago",
+          "contaId": "marcelo",
+          "contaNome": "Marcelo",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "marcelo-sorvete-milho-pequeno-5-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:09:36.385Z"
+        }
+      },
+      {
+        "id": "twrL7FWV4i7VQ9LjMpRr",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Audrey: 2× Amendoim alho, 2× Sorvete de frutas — Brasileirinho (+ R$ 10,00)",
+          "contaId": "audrey",
+          "contaNome": "Audrey",
+          "valor": 10,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "audrey-amendoim-alho-2-50",
+                "produtoId": "prod-11",
+                "nome": "Amendoim alho",
+                "quantidade": 2,
+                "preco": 2.5
+              },
+              {
+                "lancamentoId": "audrey-sorvete-de-frutas-brasileirinho-2-50",
+                "produtoId": "prod-10",
+                "nome": "Sorvete de frutas — Brasileirinho",
+                "quantidade": 2,
+                "preco": 2.5
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:33:34.526Z"
+        }
+      },
+      {
+        "id": "tXRAnx88utrzYA2vrmMT",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Silvane: 37× Pingo de leite pequeno (+ R$ 37,00)",
+          "contaId": "silvane",
+          "contaNome": "Silvane",
+          "valor": 37,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "silvane-pingo-de-leite-pequeno-1-00",
+                "produtoId": "prod-7",
+                "nome": "Pingo de leite pequeno",
+                "quantidade": 37,
+                "preco": 1
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:50:50.271Z"
+        }
+      },
+      {
+        "id": "UQMz47PwIijTnsbfjanZ",
+        "dados": {
+          "tipo": "atualizacao-contas",
+          "descricao": "Contas atualizadas: 21 contas, 14 pagas, total 912,25",
+          "semDesfazer": true,
+          "criadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      },
+      {
+        "id": "UR9ahE4zUk9QsJ1hp4oc",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Priscila: Sorvete milho pequeno marcado como pago",
+          "contaId": "priscila",
+          "contaNome": "Priscila",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "migrado-priscila-2",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T15:37:53.761Z"
+        }
+      },
+      {
+        "id": "vjRBhDUCmu9ljrUgFx9P",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Luigi: 1× Sorvete chocolate (+ R$ 5,00)",
+          "contaId": "luigi",
+          "contaNome": "Luigi",
+          "valor": 5,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "luigi-sorvete-chocolate-5-00",
+                "produtoId": "prod-9",
+                "nome": "Sorvete chocolate",
+                "quantidade": 1,
+                "preco": 5
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:31:49.496Z"
+        }
+      },
+      {
+        "id": "vRT3HgIHXH1LWi5Dt6uB",
+        "dados": {
+          "tipo": "produto-salvar",
+          "descricao": "Produto Sorvete chocolate editado",
+          "desfeito": false,
+          "dados": {
+            "itemId": "prod-9",
+            "anterior": {
+              "id": "prod-9",
+              "nome": "Sorvete milho verde e chocolate",
+              "descricao": "R$ 5,00",
+              "preco": 5,
+              "categoria": "Sorvetes",
+              "emoji": "🍦",
+              "estoque": 49
+            }
+          },
+          "criadoEm": "2026-12-24T17:23:42.423Z"
+        }
+      },
+      {
+        "id": "W2c2FN2A2tumN5eGjmoU",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Priscila: 1× Sorvete de frutas — Brasileirinho, 1× Sorvete de frutas — Mini saia, 1× Sorvete milho pequeno (+ R$ 10,00)",
+          "contaId": "priscila",
+          "contaNome": "Priscila",
+          "valor": 10,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "priscila-sorvete-de-frutas-brasileirinho-2-50",
+                "produtoId": "prod-10",
+                "nome": "Sorvete de frutas — Brasileirinho",
+                "quantidade": 1,
+                "preco": 2.5
+              },
+              {
+                "lancamentoId": "priscila-sorvete-de-frutas-mini-saia-2-50",
+                "produtoId": "prod-17",
+                "nome": "Sorvete de frutas — Mini saia",
+                "quantidade": 1,
+                "preco": 2.5
+              },
+              {
+                "lancamentoId": "priscila-sorvete-milho-pequeno-5-00",
+                "produtoId": "prod-16",
+                "nome": "Sorvete milho pequeno",
+                "quantidade": 1,
+                "preco": 5
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:40:19.288Z"
+        }
+      },
+      {
+        "id": "wNAArOKvIJ0NmjpHmKp2",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Luigi: Sorvete milho pequeno marcado como pago",
+          "contaId": "luigi",
+          "contaNome": "Luigi",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "luigi-sorvete-milho-pequeno-5-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:30:49.211Z"
+        }
+      },
+      {
+        "id": "Xe9XVmaZlXm8XzrIiOTf",
+        "dados": {
+          "tipo": "pedido",
+          "descricao": "Pedido para Phayga: 1× picolé de limão (+ R$ 4,00)",
+          "contaId": "phayga",
+          "contaNome": "Phayga",
+          "valor": 4,
+          "desfeito": false,
+          "dados": {
+            "itens": [
+              {
+                "lancamentoId": "phayga-picole-de-limao-4-00",
+                "produtoId": "custom-1798132872028",
+                "nome": "picolé de limão",
+                "quantidade": 1,
+                "preco": 4
+              }
+            ]
+          },
+          "criadoEm": "2026-12-24T17:34:58.564Z"
+        }
+      },
+      {
+        "id": "YUl4Wep1bqXyUbOwj2PA",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Yuri: picolé de maracujá marcado como pago",
+          "contaId": "yuri",
+          "contaNome": "Yuri",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "yuri-picole-de-maracuja-4-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:57:44.070Z"
+        }
+      },
+      {
+        "id": "YY38gKIHMNBbrlrOFyvh",
+        "dados": {
+          "tipo": "pagamento",
+          "descricao": "Filha do Mauro: Sorvete de frutas — Brasileirinho marcado como pago",
+          "contaId": "filha-do-mauro",
+          "contaNome": "Filha do Mauro",
+          "desfeito": false,
+          "dados": {
+            "lancamentoId": "filha-do-mauro-sorvete-de-frutas-brasileirinho-3-00",
+            "anterior": false
+          },
+          "criadoEm": "2026-12-24T17:42:44.203Z"
+        }
+      }
+    ],
+    "config": [
+      {
+        "id": "estado",
+        "dados": {
+          "migracaoInicial": true,
+          "cardapioInicial": true,
+          "contasMigradas": 21,
+          "lancamentosMigrados": 83,
+          "origem": "planilha-nova",
+          "totalGeral": 912.25,
+          "totalAberto": 257.5,
+          "versao": 2,
+          "criadoEm": "2026-12-24T15:34:56.841Z",
+          "atualizadoEm": "2026-12-24T15:34:56.841Z"
+        }
+      }
+    ]
+  },
+  "resumo": {
+    "contas": 25,
+    "pagas": 17,
+    "lancamentos": 123,
+    "produtosCardapio": 21,
+    "totalGeral": 925.25,
+    "totalAberto": 230.5
+  }
+}
