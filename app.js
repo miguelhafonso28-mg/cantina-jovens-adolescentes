@@ -44,17 +44,27 @@ const CARDAPIO_PADRAO = [
 // produtos que pegou, com quantidade, preço e situação de pagamento.
 const CONTAS_MIGRADAS = [
   {
+    nome: "Ana Paula",
+    itens: [
+      { nome: "Sorvete de frutas — Brasileirinho", quantidade: 1, preco: 2.5, pago: false },
+      { nome: "Sorvete de frutas — Uva", quantidade: 1, preco: 2.5, pago: false },
+      { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: false }
+    ]
+  },
+  {
     nome: "Audrey",
     itens: [
-      { nome: "Paçoquinha sem chocolate", quantidade: 3, preco: 1.5, pago: false },
-      { nome: "Caixa de Bis", quantidade: 1, preco: 8, pago: false },
       { nome: "Amendoim alho", quantidade: 5, preco: 2.5, pago: false },
+      { nome: "Caixa de Bis", quantidade: 1, preco: 8, pago: false },
+      { nome: "Paçoquinha sem chocolate", quantidade: 3, preco: 1.5, pago: false },
       { nome: "Paçoquinha sem chocolate", quantidade: 3, preco: 1, pago: false },
       { nome: "Pingo de leite pequeno", quantidade: 1, preco: 1, pago: false },
       { nome: "Sorvete de frutas — Brasileirinho", quantidade: 2, preco: 2.5, pago: false },
       { nome: "Sorvete de frutas — Mini saia", quantidade: 2, preco: 2.5, pago: false },
+      { nome: "Sorvete de frutas — Mini saia", quantidade: 1, preco: 3, pago: false },
       { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: false },
-      { nome: "Sorvete de frutas — Mini saia", quantidade: 1, preco: 3, pago: false }
+      { nome: "Amendoim alho", quantidade: 6, preco: 2.5, pago: false },
+      { nome: "Sorvete de frutas — Brasileirinho", quantidade: 2, preco: 2.5, pago: false }
     ]
   },
   {
@@ -70,6 +80,18 @@ const CONTAS_MIGRADAS = [
     ]
   },
   {
+    nome: "Ednilson",
+    itens: [
+      { nome: "Caçulinha zero", quantidade: 1, preco: 1.5, pago: false }
+    ]
+  },
+  {
+    nome: "Elvin",
+    itens: [
+      { nome: "Picolé maracujá", quantidade: 1, preco: 4, pago: false }
+    ]
+  },
+  {
     nome: "Filha do Mauro",
     itens: [
       { nome: "Pizza grande Q/P", quantidade: 1, preco: 35, pago: true }
@@ -78,9 +100,9 @@ const CONTAS_MIGRADAS = [
   {
     nome: "Jejeco",
     itens: [
+      { nome: "Amendoim alho", quantidade: 2, preco: 2.5, pago: true },
       { nome: "Paçoquinha com chocolate", quantidade: 2, preco: 1.5, pago: true },
       { nome: "Pingo de leite pequeno", quantidade: 2, preco: 1, pago: true },
-      { nome: "Amendoim alho", quantidade: 2, preco: 2.5, pago: true },
       { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: true }
     ]
   },
@@ -92,63 +114,88 @@ const CONTAS_MIGRADAS = [
     ]
   },
   {
+    nome: "Luigi",
+    itens: [
+      { nome: "Pingo de leite pequeno", quantidade: 3, preco: 1, pago: false },
+      { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: false }
+    ]
+  },
+  {
     nome: "Marcelo",
     itens: [
-      { nome: "Pizza grande Q/P", quantidade: 1, preco: 58, pago: true },
       { nome: "3 sorvetes mini (cada sabor)", quantidade: 1, preco: 8, pago: true },
       { nome: "Amendoim", quantidade: 1, preco: 6, pago: true },
-      { nome: "Sorvete milho pequeno", quantidade: 5, preco: 5, pago: true }
+      { nome: "Pizza grande Q/P", quantidade: 1, preco: 58, pago: true },
+      { nome: "Sorvete milho pequeno", quantidade: 5, preco: 5, pago: true },
+      { nome: "Paçoquinha com chocolate", quantidade: 1, preco: 1.5, pago: false },
+      { nome: "Pacotinho de massinha frita", quantidade: 3, preco: 5, pago: false },
+      { nome: "Sonho de valsa", quantidade: 3, preco: 2, pago: false },
+      { nome: "Sorvete milho pequeno", quantidade: 2, preco: 5, pago: false }
     ]
   },
   {
     nome: "Mychele",
     itens: [
-      { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: true },
+      { nome: "Amendoim", quantidade: 1, preco: 6, pago: true },
       { nome: "Picolé maracujá", quantidade: 1, preco: 4, pago: true },
-      { nome: "Sorvete milho verde e chocolate", quantidade: 1, preco: 5, pago: true },
-      { nome: "Amendoim", quantidade: 1, preco: 6, pago: true }
+      { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: true },
+      { nome: "Sorvete milho verde e chocolate", quantidade: 1, preco: 5, pago: true }
     ]
   },
   {
     nome: "Pastor",
     itens: [
-      { nome: "Pizza grande Q/P", quantidade: 1, preco: 30, pago: true },
-      { nome: "Doce de leite xupxup", quantidade: 2, preco: 2.5, pago: true },
+      { nome: "Amendoim", quantidade: 1, preco: 6, pago: true },
       { nome: "Amendoim alho", quantidade: 5, preco: 2.5, pago: true },
+      { nome: "Doce de leite xupxup", quantidade: 2, preco: 2.5, pago: true },
       { nome: "Paçoquinha com chocolate", quantidade: 1, preco: 1.5, pago: true },
-      { nome: "Amendoim", quantidade: 1, preco: 6, pago: true }
+      { nome: "Pizza grande Q/P", quantidade: 1, preco: 30, pago: true },
+      { nome: "Amendoim alho", quantidade: 1, preco: 2.5, pago: false },
+      { nome: "Paçoquinha com chocolate", quantidade: 1, preco: 1.5, pago: false }
     ]
   },
   {
     nome: "Paulinho",
     itens: [
-      { nome: "Pizza Q/P", quantidade: 1, preco: 30, pago: true },
-      { nome: "Paçoquinha sem chocolate", quantidade: 4, preco: 1, pago: true },
-      { nome: "Amendoim alho", quantidade: 4, preco: 2.5, pago: true },
       { nome: "Amendoim", quantidade: 1, preco: 6, pago: true },
-      { nome: "Sorvete milho verde e chocolate", quantidade: 1, preco: 5, pago: true }
+      { nome: "Amendoim alho", quantidade: 4, preco: 2.5, pago: true },
+      { nome: "Paçoquinha sem chocolate", quantidade: 4, preco: 1, pago: true },
+      { nome: "Pizza Q/P", quantidade: 1, preco: 30, pago: true },
+      { nome: "Sorvete milho verde e chocolate", quantidade: 1, preco: 5, pago: true },
+      { nome: "Picolé chocolate", quantidade: 1, preco: 4, pago: false },
+      { nome: "Sorvete de frutas — Mini saia", quantidade: 1, preco: 3, pago: false }
+    ]
+  },
+  {
+    nome: "Phayga",
+    itens: [
+      { nome: "Picolé de limão", quantidade: 1, preco: 4, pago: false }
     ]
   },
   {
     nome: "Priscila",
     itens: [
-      { nome: "Pingo de leite pequeno", quantidade: 3, preco: 1, pago: true },
       { nome: "Paçoquinha com chocolate", quantidade: 2, preco: 1.5, pago: true },
+      { nome: "Pingo de leite pequeno", quantidade: 3, preco: 1, pago: true },
+      { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: true },
+      { nome: "Sorvete de frutas — Brasileirinho", quantidade: 1, preco: 2.5, pago: false },
+      { nome: "Sorvete de frutas — Mini saia", quantidade: 1, preco: 2.5, pago: false },
       { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: false }
     ]
   },
   {
     nome: "Seu Luiz",
     itens: [
-      { nome: "Caixa de Bis", quantidade: 1, preco: 8, pago: false }
+      { nome: "Caixa de Bis", quantidade: 1, preco: 8, pago: true },
+      { nome: "Paçoquinha sem chocolate", quantidade: 7, preco: 1, pago: true }
     ]
   },
   {
     nome: "Silvane",
     itens: [
-      { nome: "Pastel", quantidade: 14, preco: 10, pago: false },
       { nome: "Amendoim alho", quantidade: 3, preco: 2.5, pago: false },
       { nome: "Paçoquinha sem chocolate", quantidade: 2, preco: 1, pago: false },
+      { nome: "Pastel", quantidade: 14, preco: 10, pago: false },
       { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: false }
     ]
   },
@@ -163,30 +210,32 @@ const CONTAS_MIGRADAS = [
     nome: "tia Solange",
     itens: [
       { nome: "Amendoim", quantidade: 1, preco: 6, pago: true },
+      { nome: "Paçoquinha sem chocolate", quantidade: 2, preco: 1, pago: true },
       { nome: "Sonho de valsa", quantidade: 5, preco: 2, pago: true },
-      { nome: "Sorvete milho pequeno", quantidade: 2, preco: 5, pago: true },
-      { nome: "Paçoquinha sem chocolate", quantidade: 2, preco: 1, pago: true }
+      { nome: "Sorvete milho pequeno", quantidade: 2, preco: 5, pago: true }
     ]
   },
   {
     nome: "Tia Sueli",
     itens: [
-      { nome: "Pizza grande Q/P", quantidade: 1, preco: 30, pago: true },
       { nome: "Paçoquinha sem chocolate", quantidade: 4, preco: 1.5, pago: true },
+      { nome: "Picolé maracujá", quantidade: 2, preco: 4, pago: true },
+      { nome: "Pizza grande Q/P", quantidade: 1, preco: 30, pago: true },
       { nome: "Sorvete de frutas — Brasileirinho", quantidade: 1, preco: 2.5, pago: true },
+      { nome: "Sorvete de frutas — Brasileirinho", quantidade: 1, preco: 3, pago: true },
       { nome: "Sorvete de frutas — Mini saia", quantidade: 1, preco: 2.5, pago: true },
       { nome: "Sorvete milho pequeno", quantidade: 3, preco: 5, pago: true },
-      { nome: "Picolé maracujá", quantidade: 2, preco: 4, pago: true },
       { nome: "Sorvete milho verde e chocolate", quantidade: 1, preco: 5, pago: true },
-      { nome: "Sorvete de frutas — Brasileirinho", quantidade: 1, preco: 3, pago: true }
+      { nome: "Pacotinho de massinha frita", quantidade: 1, preco: 5, pago: false }
     ]
   },
   {
     nome: "Tia Zéila",
     itens: [
-      { nome: "Doce de leite xupxup", quantidade: 2, preco: 2.5, pago: true },
       { nome: "Amendoim", quantidade: 1, preco: 6, pago: false },
-      { nome: "Sorvete de frutas — Brasileirinho", quantidade: 1, preco: 3, pago: false }
+      { nome: "Doce de leite xupxup", quantidade: 2, preco: 2.5, pago: true },
+      { nome: "Sorvete de frutas — Brasileirinho", quantidade: 1, preco: 3, pago: false },
+      { nome: "Picolé de uva", quantidade: 1, preco: 4, pago: false }
     ]
   },
   {
@@ -194,10 +243,13 @@ const CONTAS_MIGRADAS = [
     itens: [
       { nome: "Amendoim alho", quantidade: 2, preco: 2.5, pago: false },
       { nome: "Doce de leite xupxup", quantidade: 1, preco: 2.5, pago: false },
-      { nome: "Pingo de leite pequeno", quantidade: 10, preco: 1, pago: false },
+      { nome: "Mini trento", quantidade: 4, preco: 1.5, pago: false },
       { nome: "Paçoquinha com chocolate", quantidade: 1, preco: 1.5, pago: false },
       { nome: "Paçoquinha sem chocolate", quantidade: 1, preco: 1, pago: false },
-      { nome: "Mini trento", quantidade: 4, preco: 1.5, pago: false },
+      { nome: "Pingo de leite pequeno", quantidade: 10, preco: 1, pago: false },
+      { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: false },
+      { nome: "Picolé chocolate", quantidade: 1, preco: 4, pago: false },
+      { nome: "Pingo de leite pequeno", quantidade: 10, preco: 1, pago: false },
       { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: false }
     ]
   },
@@ -205,17 +257,17 @@ const CONTAS_MIGRADAS = [
     nome: "Tio Anderson",
     itens: [
       { nome: "2 pizzas Frango e Catupiry + milho pequeno", quantidade: 1, preco: 36, pago: true },
-      { nome: "Saldo da semana passada", quantidade: 1, preco: 4, pago: true },
       { nome: "Doce de leite xupxup", quantidade: 1, preco: 2.5, pago: true },
-      { nome: "Paçoquinha sem chocolate", quantidade: 1, preco: 1.5, pago: true }
+      { nome: "Paçoquinha sem chocolate", quantidade: 1, preco: 1.5, pago: true },
+      { nome: "Saldo da semana passada", quantidade: 1, preco: 4, pago: true }
     ]
   },
   {
     nome: "Tio Phe",
     itens: [
+      { nome: "2 pizzas grandes Q/P e milho", quantidade: 1, preco: 40, pago: true },
       { nome: "Amendoim alho", quantidade: 1, preco: 2.5, pago: true },
       { nome: "Paçoquinha sem chocolate", quantidade: 5, preco: 1, pago: true },
-      { nome: "2 pizzas grandes Q/P e milho", quantidade: 1, preco: 40, pago: true },
       { nome: "Pastel", quantidade: 9, preco: 10, pago: true },
       { nome: "Sorvete de frutas — Brasileirinho", quantidade: 1, preco: 3, pago: false }
     ]
@@ -223,17 +275,26 @@ const CONTAS_MIGRADAS = [
   {
     nome: "Vó Marli",
     itens: [
-      { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: true },
-      { nome: "Picolé maracujá", quantidade: 1, preco: 4, pago: true },
-      { nome: "Sonho de valsa", quantidade: 6, preco: 2, pago: true },
-      { nome: "Pingo de leite pequeno", quantidade: 6, preco: 1, pago: true },
+      { nome: "Amendoim alho", quantidade: 2, preco: 2.5, pago: true },
       { nome: "Paçoquinha sem chocolate", quantidade: 10, preco: 1, pago: true },
-      { nome: "Amendoim alho", quantidade: 2, preco: 2.5, pago: true }
+      { nome: "Picolé maracujá", quantidade: 1, preco: 4, pago: true },
+      { nome: "Pingo de leite pequeno", quantidade: 6, preco: 1, pago: true },
+      { nome: "Sonho de valsa", quantidade: 6, preco: 2, pago: true },
+      { nome: "Sorvete milho pequeno", quantidade: 1, preco: 5, pago: true },
+      { nome: "Sorvete de frutas — Brasileirinho", quantidade: 1, preco: 2.5, pago: false },
+      { nome: "Sorvete de frutas — Limão", quantidade: 1, preco: 2.5, pago: false }
+    ]
+  },
+  {
+    nome: "Yuri",
+    itens: [
+      { nome: "Paçoquinha com chocolate", quantidade: 2, preco: 1.5, pago: false },
+      { nome: "Picolé maracujá", quantidade: 2, preco: 4, pago: false }
     ]
   }
 ];
 
-const TOTAL_MIGRADO = 912.25;
+const TOTAL_MIGRADO = 1064.25;
 const CONFIG_FIREBASE = Object.assign({}, window.CANTINA_FIREBASE_CONFIG || {});
 const NUVEM_CONFIGURADA = Boolean(window.firebase && CONFIG_FIREBASE.apiKey && CONFIG_FIREBASE.projectId);
 
@@ -1901,7 +1962,8 @@ async function importarContasDoNavegador() {
     : '';
 
   const confirmar = confirm(
-    `Este navegador tem ${contasLocais.length} conta(s), total ${dinheiro(totalLocal)}:\n\n`
+    `Este navegador tem ${contasLocais.length} conta(s), total ${dinheiro(totalLocal)}. `
+    + `O banco tem ${contas.length} conta(s), total ${dinheiro(totalBanco)}:\n\n`
     + `${resumo}${avisoExtras}\n\n`
     + 'As contas encontradas aqui serão substituídas pelos produtos e pagamentos salvos neste navegador. '
     + 'Pedidos feitos depois no painel podem ser perdidos nessas contas.'
